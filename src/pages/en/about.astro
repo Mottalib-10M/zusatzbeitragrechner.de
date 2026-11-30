@@ -8,7 +8,7 @@ import { KASSEN } from '../../lib/engine/kassen';
 const lang = 'en';
 ---
 <PageLayout title="Zusatzbeitragrechner: Who Publishes This Fund Comparison" description="Who is behind the German health insurance contribution calculator, where each fund's rate comes from, how it is checked and why we earn nothing if you switch." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About {SITE_NAMES.en}</h1></header>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About {SITE_NAMES.en}</h1></header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>{SITE_NAMES.en} is published by Radif Partners. It started from something anyone sees when searching for German health insurance rates in the autumn: comparison portals with a tariff calculator that ends by asking for a phone number or a sign-up, news stories about forecasts that never name a single fund’s rate, and undated lists where nobody can tell whether the figures are from January or October. What is rarely there is the one number that matters: how many euros a month you pay at your own fund, and how many at the cheapest fund you are actually allowed to join.</p>

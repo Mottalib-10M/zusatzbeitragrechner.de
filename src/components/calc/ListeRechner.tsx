@@ -48,7 +48,7 @@ export default function ListeRechner({ lang, kassenHref = {}, preset = {} }: Pro
       </form>
       <div className="border-t border-navy-200 px-4 pb-5 pt-4 sm:px-6" data-resultat aria-live="polite">
         <p className="text-sm text-navy-700">{tx(lang, `${n} Kassen · Ihr Anteil als Beschäftigte(r) mit einem Kind, Kranken- und Pflegeversicherung zusammen`, `${n} funds · your share as an employee with one child, health and care insurance together`)}</p>
-        <div className="mt-2 overflow-x-auto">
+        <div className="mt-2 overflow-x-auto" data-indice-defilement="">
           <table className="journal w-full min-w-[36rem] text-sm">
             <thead><tr className="text-left text-xs uppercase tracking-wide text-navy-700">
               <th scope="col" className="py-2 pr-2">{tx(lang, 'Kasse', 'Fund')}</th><th scope="col" className="py-2 pr-2">{tx(lang, 'geöffnet', 'open in')}</th>

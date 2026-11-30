@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'de';
 ---
 <PageLayout title={`Redaktionsgrundsätze von ${SITE_NAMES[lang]}: Quellen, Prüfung`} description="Woher die Zusatzbeiträge aller Kassen und die Rechengrößen kommen, wann sie geprüft werden, wer verantwortlich ist, wie Fehler korrigiert werden und warum keine Kasse zahlt." lang={lang} noindex={true} breadcrumbs={[{ label: 'Redaktionsgrundsätze' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Redaktionsgrundsätze und Korrekturen</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Redaktionsgrundsätze und Korrekturen</h1>
     <p>Eine falsche Zahl auf dieser Seite kann jemanden zu einem Wechsel bewegen, der sich nicht lohnt, oder von einem abhalten, der sich lohnt. Deshalb steht hier, woher jede Zahl kommt und was geschieht, wenn eine nicht stimmt.</p>
     <h2>Verantwortung</h2><p>Inhalte und Rechner verantwortet {AUTHOR_NAME}. Kontakt: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Nur Primärquellen</h2>

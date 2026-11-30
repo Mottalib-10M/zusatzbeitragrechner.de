@@ -10,8 +10,8 @@ const description = GA4_ID ? 'Cookies der Reichweitenmessung von Google Analytic
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
      les marqueurs site:debut et site:fin. */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Cookies' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Cookies</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Cookies</h1>
     {GA4_ID ? (<>
     <p>Die Seite setzt Cookies der Reichweitenmessung von Google Analytics und nur diese: keine Werbe-Cookies, keine Cookies sozialer Netzwerke. Einzelheiten stehen in der <a href={route('privacy', lang)}>Datenschutzerklärung</a>.</p>
     <h2>Gesetzte Cookies</h2>

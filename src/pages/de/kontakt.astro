@@ -7,8 +7,8 @@ const lang = 'de';
 const description = 'Schreiben Sie uns, wenn ein Zusatzbeitrag veraltet ist, Ihre Gehaltsabrechnung oder Ihr Beitragsbescheid vom Rechner abweicht oder Sie den Rechner einbinden möchten.';
 ---
 <PageLayout title={`Kontakt zu ${SITE_NAMES[lang]}: Fehler melden, Rechner einbinden`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Kontakt', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Kontakt' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Kontakt</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Kontakt</h1>
     <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wir antworten in der Regel innerhalb einer Woche.</p>
     <h2>Ihre Abrechnung passt nicht zum Rechner</h2>
     <p>Schicken Sie den Link zum Teilen aus dem Rechner und die betreffenden Zeilen der Gehaltsabrechnung, des Rentenbescheids oder des Beitragsbescheids, ohne Namen und Versichertennummer. Häufige Gründe für Abweichungen sind Einmalzahlungen, ein Teilmonat, ein Kinderlosenzuschlag, der noch nicht nachgewiesen ist, oder eine Kasse, die ihren Satz mitten im Jahr geändert hat. Liegt der Fehler bei uns, korrigieren wir ihn und nehmen den Fall als Test auf.</p>

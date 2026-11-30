@@ -8,7 +8,7 @@ import { KASSEN } from '../../lib/engine/kassen';
 const lang = 'de';
 ---
 <PageLayout title="Zusatzbeitragrechner: wer den Kassenvergleich herausgibt" description="Wer hinter dem Rechner für Zusatzbeitrag und Kassenbeitrag steht, woher die Sätze aller Kassen kommen, wie geprüft wird, warum wir an keinem Wechsel verdienen." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Über uns' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über {SITE_NAMES.de}</h1></header>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über {SITE_NAMES.de}</h1></header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>{SITE_NAMES.de} wird von Radif Partners herausgegeben. Der Anlass war eine Beobachtung, die jeder machen kann, der im Herbst „Zusatzbeitrag“ sucht: Ganz oben stehen Vergleichsportale, die einen Tarifrechner zeigen und am Ende eine Telefonnummer oder eine Anmeldung wollen, daneben Nachrichtenartikel über Prognosen, die keinen einzigen Kassensatz nennen, und Listen ohne Datum, bei denen niemand sagen kann, ob sie vom Januar oder vom Oktober sind. Was dort selten steht, ist die eine Zahl, auf die es ankommt: wie viel Euro im Monat man bei seiner eigenen Kasse zahlt und wie viel bei der günstigsten, die man tatsächlich wählen darf.</p>

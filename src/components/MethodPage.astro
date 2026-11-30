@@ -26,7 +26,7 @@ const bsp = angestellt({ brutto: 1000, zb: 3.0, jahr: 2026, eltern: 'k1' });
 const nOffen = offen().length;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: de ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {de ? (
   <div class="prose prose-slate max-w-none">
     <p>Der Rechner hat zwei Datenquellen. Die Zusatzbeiträge der einzelnen Kassen kommen aus der Liste, die der GKV-Spitzenverband nach § 242 Abs. 5 SGB V tagesaktuell veröffentlichen muss. Alle anderen Werte (Beitragssätze, Grenzen, Pflegezuschläge) stehen in einer Parameterdatei, die am <time datetime={P.retrieved_at}>{dt(P.retrieved_at)}</time> an Gesetzestext, Verordnung und Bekanntmachung gelesen wurde. Rechner und Texte lesen nur aus diesen beiden Dateien.</p>

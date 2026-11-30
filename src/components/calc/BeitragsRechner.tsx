@@ -132,7 +132,7 @@ export default function BeitragsRechner({ lang, preset = {}, methodHref, kassenH
         </div>
       <div className="mt-8 lg:col-start-1 lg:row-start-2 lg:mt-2">
         <p className="font-serif text-lg font-semibold text-navy-900">{tx(lang, `Alle ${liste.length} Kassen, die Sie in ${LAND_NAME[land].de} wählen können, in Euro`, `All ${liste.length} funds you can join in ${LAND_NAME[land].en}, in euros`)}</p>
-        <div className="mt-2 overflow-x-auto">
+        <div className="mt-2 overflow-x-auto" data-indice-defilement="">
           <table className="journal w-full min-w-[34rem] text-sm">
             <thead><tr className="text-left text-xs uppercase tracking-wide text-navy-700">
               <th scope="col" className="py-2 pr-2">#</th><th scope="col" className="py-2 pr-2">{tx(lang, 'Kasse', 'Fund')}</th><th scope="col" className="py-2 pr-2 text-right">{tx(lang, 'Zusatzbeitrag', 'Add. rate')}</th>

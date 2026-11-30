@@ -704,7 +704,16 @@ def page(lang, kind, region, depth, body):
             "     les marqueurs site:debut et site:fin. */}\n"
             "<PageLayout title={title} description={description} lang={lang} noindex={true} "
             f"breadcrumbs={{[{{ label: '{bc}' }}]}} showAuthor={{false}}>\n"
-            '  <div class="prose prose-slate max-w-none">\n' + body + "\n  </div>\n</PageLayout>\n")
+            + h1_bandeau(body) + "\n  </div>\n</PageLayout>\n")
+
+
+def h1_bandeau(body):
+    """Bandeau unique (2026-11-29) : le h1 sort de la prose et part dans le bandeau peint du gabarit (slot="bandeau")."""
+    m = re.match(r'\s*<h1>(.*?)</h1>\n?', body)
+    if not m:
+        return '  <div class="prose prose-slate max-w-none">\n' + body
+    return ('  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">' + m.group(1) + '</h1>\n'
+            '  <div class="prose prose-slate max-w-none">\n' + body[m.end():])
 
 
 def bloc_site(ancien):

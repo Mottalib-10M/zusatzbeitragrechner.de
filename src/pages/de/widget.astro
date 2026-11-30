@@ -7,7 +7,7 @@ const lang = 'de';
 const code = `<iframe src="${SITE_URL}/embed/beitragsrechner/" title="Zusatzbeitrag und Krankenkassenbeitrag aller Kassen" width="100%" height="1250" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Zusatzbeitrag-Rechner kostenlos einbinden: Code für Ihre Seite" description="Binden Sie den Rechner für Krankenkassenbeitrag und Zusatzbeitrag aller Kassen kostenlos per iframe ein: Code kopieren, kein Konto, keine Cookies, täglich aktuelle Sätze." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Widget', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Widget' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Den Beitragsrechner einbinden</h1>
     <p class="mt-3 text-lg text-navy-700">Für Personalabteilungen, Lohnbüros, Hochschulen, Gewerkschaften und Lokalredaktionen: einmal kopieren, die Kassensätze aktualisieren sich jeden Tag von selbst.</p>
   </header>

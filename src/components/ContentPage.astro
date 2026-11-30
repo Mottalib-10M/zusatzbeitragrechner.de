@@ -34,15 +34,18 @@ const miniHref = ROUTES.some((r) => r.id === cible) ? route(cible, lang) : undef
 const preset = (page.toolPreset ?? {}) as Record<string, never>;
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+  <Fragment slot="bandeau">
+  <header>
+    <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
+    <p class="mt-3 text-lg text-navy-700">{x.intro}</p>
+    <p class="mt-3 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+  </header>
+  {page.tool && <div data-outil data-chrome class="mt-4"><ToolSwitch tool={page.tool} lang={lang} methodHref={methodHref} preset={preset} /></div>}
+  </Fragment>
   <article>
-    <header class="mb-6">
-      <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
-      <p class="mt-3 text-lg text-navy-700">{x.intro}</p>
-      <p class="mt-3 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
-    </header>
     {page.tool ? (
       <>
-        <div data-outil data-chrome><ToolSwitch tool={page.tool} lang={lang} methodHref={methodHref} preset={preset} /></div>
+        <div data-apres-outil hidden></div>
         <Clamp text={x.resume} lang={lang} id={`clamp-${page.id}`} class="mt-6" />
       </>
     ) : (

@@ -11,8 +11,8 @@ const description = GA4_ID ? 'Reichweitenmessung mit Google Analytics und Cookie
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
      les marqueurs site:debut et site:fin. */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Datenschutz' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Datenschutzerklärung</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Datenschutzerklärung</h1>
     <p>Diese Seite beschreibt die Verarbeitung personenbezogener Daten bei der Nutzung von {SITE_URL} nach Art. 12 bis 14 der Verordnung (EU) 2016/679 (DSGVO) und des Bundesdatenschutzgesetzes (BDSG).</p>
     <h2>1. Verantwortlicher</h2>
     <LegalIdentity lang={lang} />

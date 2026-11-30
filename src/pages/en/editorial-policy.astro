@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial Policy of ${SITE_NAMES[lang]}: Sources and Checks`} description="Where every fund's additional rate and the thresholds come from, when they are checked, who is responsible, how errors are corrected and why no fund pays us anything." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Editorial policy and corrections</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy and corrections</h1>
     <p>A wrong figure here could push someone into a switch that does not pay, or keep them from one that does. So this page says where every figure comes from and what happens when one is wrong.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} is responsible for content and calculators. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Primary sources only</h2>
