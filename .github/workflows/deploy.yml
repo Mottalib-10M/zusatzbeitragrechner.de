@@ -22,16 +22,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.liste.outcome }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # date-maj.mjs datiert die Seiten nach dem letzten Commit: braucht die Historie
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Kassenliste abrufen
         id: liste
-        # Schlägt der Abruf fehl (Seite umgebaut, Liste unvollständig), bleibt die letzte Liste stehen.
+        # Schlägt der Abruf fehl (Seite umgebaut, Liste unvollständig), bleibt die letzte Liste stehen,
+        # die Seite wird trotzdem gebaut; der Lauf wird am Ende rot (Schritt « Abruf fehlgeschlagen »).
         continue-on-error: true
         run: python3 scripts/fetch-kassen.py
       - name: Geänderte Kassenliste committen
@@ -44,6 +49,8 @@ jobs:
             git commit -m "Kassenliste: neue Sätze laut GKV-Spitzenverband ($(date -u +%F))"
             git push
           fi
+      # Seit 2026-11-17 lief der Abruf wochenlang ins Leere und der Lauf blieb grün: nie wieder still.
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -77,3 +84,8 @@ jobs:
         if: github.event_name == 'push'
         continue-on-error: true
         run: bash scripts/indexnow.sh https://zusatzbeitragrechner.de
+      - name: Abruf fehlgeschlagen
+        if: needs.build.outputs.liste != 'success'
+        run: |
+          echo "::error::Kassenliste nicht gelesen (scripts/fetch-kassen.py): Seite veröffentlicht mit der letzten Liste"
+          exit 1

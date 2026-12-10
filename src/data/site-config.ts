@@ -10,7 +10,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-15';
+/** Date du dernier vrai changement, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"de": "Herausgeber eines Beitragsrechners für die gesetzliche Krankenversicherung · Zusatzbeiträge aller Kassen", "en": "Publisher of a contribution calculator for German statutory health insurance · every fund's Zusatzbeitrag"};
 export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners liest jeden Tag die Liste der Zusatzbeitragssätze, die der GKV-Spitzenverband nach § 242 Abs. 5 SGB V veröffentlicht, und rechnet daraus für Ihr Einkommen den Monatsbeitrag jeder Krankenkasse aus, die in Ihrem Bundesland geöffnet ist. Beitragssätze, Beitragsbemessungsgrenze und Pflegebeitrag stammen aus dem SGB V, dem SGB XI und der Rechengrößenverordnung des BMAS. Wir vermitteln keine Kasse und erhalten von keiner Kasse Geld.", "en": "Radif Partners reads, every day, the list of additional contribution rates that the GKV-Spitzenverband must publish under Section 242(5) of Book V of the Social Code, and turns it into the monthly cost of every health fund open in your state for your income. Rates, the contribution ceiling and long-term care contributions come from Books V and XI of the Social Code and the Labour Ministry's annual ordinance. We place no one with any fund and take no money from any fund."};

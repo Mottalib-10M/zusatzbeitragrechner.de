@@ -1,7 +1,7 @@
 import { defineGuide } from '../../lib/guide-types';
 import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
 import { offen, KASSEN } from '../../lib/engine/kassen';
-import { J, DE, EN } from '../../lib/fmt';
+import { P, J, DE, EN } from '../../lib/fmt';
 
 /** SBK: ursprünglich Betriebskasse von Siemens, heute bundesweit geöffnet. Vergleich mit den anderen bundesweiten Betriebskrankenkassen. */
 const ID = 'siemens-betriebskrankenkasse-sbk';
@@ -37,7 +37,7 @@ export default defineGuide({
       { q: 'Muss ich bei Siemens arbeiten, um in die SBK zu kommen?', a: 'Nein. Die SBK ist laut Liste des GKV-Spitzenverbands bundesweit geöffnet und muss jeden aufnehmen, der gesetzlich versichert ist und sie wählt, unabhängig von Arbeitgeber, Alter oder Gesundheit (§ 175 Abs. 1 SGB V). Der Name erinnert nur an ihre Herkunft als Betriebskasse des Konzerns.' },
       { q: 'Ist eine Betriebskrankenkasse schlechter versichert als eine Ersatzkasse?', a: 'Nein. Die Pflichtleistungen sind im SGB V für alle Kassenarten gleich geregelt; Unterschiede gibt es nur bei Satzungsleistungen, Bonusprogrammen, Wahltarifen und beim Service. Ob eine Kasse eine AOK, eine Ersatzkasse oder eine Betriebskrankenkasse ist, sagt über Ihren Versicherungsschutz nichts aus.' },
       { q: 'Was zahle ich bei der SBK an der Beitragsbemessungsgrenze?', a: `Mit einem Kind ${DE.eur(p.lohnBbg)} im Monat für Kranken- und Pflegeversicherung, ab einem Bruttolohn von ${DE.eur(w.bbgKv, 2)}. Darüber steigt der Beitrag nicht weiter. 2027 hebt die Grenze sich auf ${DE.eur(J(2027).bbgKv)} im Monat, der Beitrag steigt dann auch bei gleichem Satz.` },
-      { q: 'Wie hoch wird der SBK-Zusatzbeitrag 2027?', a: `Das beschließt der Verwaltungsrat der SBK, meist im Dezember; die amtliche Liste zeigt den neuen Satz ab dem Tag seiner Gültigkeit. Der Schätzerkreis hat für 2027 einen rechnerischen Durchschnitt von ${DE.pz(J(2027).zb_durchschnitt)} ermittelt. Bei einer Erhöhung können Mitglieder sofort wechseln.` },
+      { q: 'Wie hoch wird der SBK-Zusatzbeitrag 2027?', a: `Das beschließt der Verwaltungsrat der SBK, meist im Dezember; die amtliche Liste zeigt den neuen Satz ab dem Tag seiner Gültigkeit. Das Bundesgesundheitsministerium hat den durchschnittlichen Zusatzbeitragssatz für 2027 am ${DE.datum(P.jahre['2027'].zb_festgelegt_am)} auf ${DE.pz(J(2027).zb_durchschnitt)} festgelegt. Bei einer Erhöhung können Mitglieder sofort wechseln.` },
     ],
     body: (h) => `
 <h2>Die SBK unter den bundesweiten Betriebskrankenkassen</h2>
@@ -65,7 +65,7 @@ ${h.table(['Lage', 'Grundlage', 'Ihr Anteil im Monat'], [['Rente', h.eur(BEISPIE
       { q: 'Do I have to work for Siemens to join SBK?', a: 'No. According to the GKV-Spitzenverband list SBK is open nationwide and must accept anyone with statutory cover who chooses it, regardless of employer, age or health (section 175(1) SGB V). The name only recalls its origin as the group’s company fund.' },
       { q: 'Is a company fund worse cover than a substitute fund?', a: 'No. Statutory benefits are set out in Book V of the Social Code identically for every type of fund; differences exist only in extra benefits, bonus schemes, optional tariffs and service. Whether a fund is an AOK, a substitute fund or a company fund says nothing about your cover.' },
       { q: 'What do I pay at SBK at the contribution ceiling?', a: `With one child, ${EN.eur(p.lohnBbg)} a month for health and care insurance, from gross pay of ${EN.eur(w.bbgKv, 2)}. Above that the contribution stops rising. In 2027 the ceiling rises to ${EN.eur(J(2027).bbgKv)} a month, so the contribution rises too even at the same rate.` },
-      { q: 'How high will the SBK additional rate be in 2027?', a: `SBK’s board decides, usually in December, and the official list shows the new rate from the day it applies. The estimating group arrived at an arithmetic average of ${EN.pz(J(2027).zb_durchschnitt)} for 2027. If the rate rises, members can switch straight away.` },
+      { q: 'How high will the SBK additional rate be in 2027?', a: `SBK’s board decides, usually in December, and the official list shows the new rate from the day it applies. The Federal Health Ministry set the average additional rate for 2027 at ${EN.pz(J(2027).zb_durchschnitt)} on ${EN.datum(P.jahre['2027'].zb_festgelegt_am)}. If the rate rises, members can switch straight away.` },
     ],
     body: (h) => `
 <h2>SBK among the nationwide company funds</h2>

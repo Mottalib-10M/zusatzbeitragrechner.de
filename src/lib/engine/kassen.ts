@@ -2,6 +2,7 @@
 import data from '../../data/kassen.json';
 import abruf from '../../data/kassen-abruf.json';
 import historie from '../../data/kassen-historie.json';
+import angekuendigt from '../../data/kassen-2027-angekuendigt.json';
 
 export const LAENDER = ['BW', 'BY', 'BE', 'BB', 'HB', 'HH', 'HE', 'MV', 'NI', 'NW', 'RP', 'SL', 'SN', 'ST', 'SH', 'TH'] as const;
 export type Land = (typeof LAENDER)[number];
@@ -75,3 +76,8 @@ export function statistik(ks: Kasse[]) {
   const n = z.length; const sum = z.reduce((s, x) => s + x, 0);
   return { n, min: z[0], max: z[n - 1], mittel: Math.round((sum / n) * 100) / 100, median: n % 2 ? z[(n - 1) / 2] : Math.round(((z[n / 2 - 1] + z[n / 2]) / 2) * 1000) / 1000 };
 }
+
+/** Von den Kassen selbst angekündigte Sätze 2027 (Pressemitteilungen, bis die amtliche Liste sie am 1.1.2027 zeigt). */
+export interface Angekuendigt { id: string; zb_2027: number; status: 'beschlossen' | 'vorgeschlagen'; datum: string; quelle_url: string }
+export const ANGEKUENDIGT_2027 = angekuendigt.kassen as Angekuendigt[];
+export const angekuendigt2027 = (id: string): Angekuendigt | undefined => ANGEKUENDIGT_2027.find((a) => a.id === id);

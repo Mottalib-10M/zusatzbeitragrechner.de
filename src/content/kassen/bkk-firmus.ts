@@ -2,7 +2,7 @@ import { defineGuide } from '../../lib/guide-types';
 import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
 import { LAENDER, LAND_NAME, kasse, rangliste } from '../../lib/engine/kassen';
 import { rentner, selbststaendig } from '../../lib/engine/beitrag';
-import { J, DE, EN } from '../../lib/fmt';
+import { P, J, DE, EN } from '../../lib/fmt';
 
 /** BKK firmus: regional geöffnete Betriebskrankenkasse; Länder, Rang und Abstände aus der Kassenliste. */
 const ID = 'bkk-firmus';
@@ -42,7 +42,7 @@ export default defineGuide({
       { q: 'In welchen Bundesländern kann ich die BKK firmus wählen?', a: `Laut Liste des GKV-Spitzenverbands in ${namen(offenIn, 'de')}. Es genügt, in einem dieser Länder zu wohnen oder zu arbeiten. Wer etwa in ${LAND_NAME[nichtIn[0]].de} wohnt, aber in einem der genannten Länder arbeitet, kann sie über den Arbeitsort wählen; die Kasse darf ihn nicht ablehnen.` },
       { q: 'Muss ich bei einer Firma arbeiten, um in die BKK firmus zu kommen?', a: 'Nein. Der Name stammt aus ihrer Geschichte als Betriebskrankenkasse, ihre Satzung ist aber für die genannten Länder geöffnet. Anders ist es bei geschlossenen Betriebskrankenkassen, etwa der BMW BKK oder der BKK Mahle, die nur Beschäftigte ihres Trägers aufnehmen und deshalb in keiner Rangliste dieser Seite auftauchen.' },
       { q: 'Wie viel spare ich als Rentner bei der BKK firmus?', a: `Bei ${DE.eur(BEISPIEL.rente)} gesetzlicher Rente zahlen Sie dort ${DE.eur(p.rente)} im Monat für Kranken- und Pflegeversicherung, ${DE.eur(renteVsTk)} im Jahr weniger als bei der TK. Die Ersparnis ist kleiner als bei Selbstständigen, weil die Rentenversicherung die Hälfte des Zusatzbeitrags trägt. Den neuen Satz zieht die Rentenversicherung zwei Monate nach dem Wechsel ab.` },
-      { q: 'Bleibt die BKK firmus 2027 so günstig?', a: `Das weiß heute niemand. Den Satz für 2027 beschließt der Verwaltungsrat der Kasse, meist im Dezember, und die amtliche Liste zeigt ihn ab dem Tag, an dem er gilt. Der Schätzerkreis rechnet für 2027 mit einem Durchschnitt von ${DE.pz(J(2027).zb_durchschnitt)}; erhöht die Kasse, gilt für ihre Mitglieder das Sonderkündigungsrecht.` },
+      { q: 'Bleibt die BKK firmus 2027 so günstig?', a: `Das weiß heute niemand. Den Satz für 2027 beschließt der Verwaltungsrat der Kasse, meist im Dezember, und die amtliche Liste zeigt ihn ab dem Tag, an dem er gilt. Das Bundesgesundheitsministerium hat den Durchschnitt für 2027 am ${DE.datum(P.jahre['2027'].zb_festgelegt_am)} auf ${DE.pz(J(2027).zb_durchschnitt)} festgelegt; erhöht die Kasse, gilt für ihre Mitglieder das Sonderkündigungsrecht.` },
     ],
     body: (h) => `
 <h2>Geöffnet in ${offenIn.length} Ländern, geschlossen in ${nichtIn.length}</h2>
@@ -76,7 +76,7 @@ ${h.table(['Lage', 'Grundlage', 'Ihr Anteil im Monat'], [
       { q: 'In which states can I join BKK firmus?', a: `According to the GKV-Spitzenverband list, in ${namen(offenIn, 'en')}. Living or working in one of them is enough. Someone who lives in ${LAND_NAME[nichtIn[0]].en} but works in one of those states can join through the workplace; the fund may not turn them down.` },
       { q: 'Do I need to work for a particular company to join BKK firmus?', a: 'No. The name comes from its history as a company fund, but its statutes are open in the states listed. Closed company funds are different, such as BMW BKK or BKK Mahle, which accept only their sponsor’s staff and therefore appear in no ranking on this site.' },
       { q: 'How much does a pensioner save at BKK firmus?', a: `On a ${EN.eur(BEISPIEL.rente)} state pension you pay ${EN.eur(p.rente)} a month there for health and care insurance, ${EN.eur(renteVsTk)} a year less than at TK. The saving is smaller than for the self-employed because the pension insurance pays half the additional rate. The pension fund deducts the new rate two months after the switch.` },
-      { q: 'Will BKK firmus stay this cheap in 2027?', a: `Nobody knows yet. The fund’s board sets the 2027 rate, usually in December, and the official list shows it from the day it applies. The estimating group expects an average of ${EN.pz(J(2027).zb_durchschnitt)} for 2027; if the fund raises its rate, its members get the special termination right.` },
+      { q: 'Will BKK firmus stay this cheap in 2027?', a: `Nobody knows yet. The fund’s board sets the 2027 rate, usually in December, and the official list shows it from the day it applies. The Federal Health Ministry set the 2027 average at ${EN.pz(J(2027).zb_durchschnitt)} on ${EN.datum(P.jahre['2027'].zb_festgelegt_am)}; if the fund raises its rate, its members get the special termination right.` },
     ],
     body: (h) => `
 <h2>Open in ${offenIn.length} states, closed in ${nichtIn.length}</h2>

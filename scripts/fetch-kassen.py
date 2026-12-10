@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Liste der Zusatzbeitragssätze aller gesetzlichen Krankenkassen (GKV-Spitzenverband, § 242 Abs. 5 SGB V).
 
-Usage : python3 scripts/fetch-kassen.py [--offline DOSSIER]
+Usage : python3 scripts/fetch-kassen.py [--offline FICHIER.json]
 
-- lit les pages paginées https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp?pageNo=N
-  (la liste officielle « tagesaktuell », 15 caisses par page) ;
+- lit l'API JSON https://www.gkv-spitzenverband.de/api/v1/health-insurance-companies (la liste officielle
+  « tagesaktuell » ; depuis le 2026-11-17 l'ancienne page krankenkassen.jsp redirige vers une page sans tableau
+  qui charge cette API). L'API ne donne pas de date « Stand » : les taux qu'elle sert valent le jour de lecture
+  (§ 242 Abs. 5 SGB V), donc stand = jour de lecture d'un changement ;
 - écrit src/data/kassen.json (état courant) et src/data/kassen-abruf.json (date de lecture) ;
 - ajoute chaque changement de taux, chaque caisse nouvelle ou disparue à src/data/kassen-historie.json
   (historique cumulé, jamais réécrit) ;
@@ -25,7 +27,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src", "data")
-BASE = "https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp"
+BASE = "https://www.gkv-spitzenverband.de/api/v1/health-insurance-companies"
 UA = "Mozilla/5.0 (compatible; zusatzbeitragrechner-datenabruf/1.0; +https://zusatzbeitragrechner.de/de/methodik/)"
 
 LAENDER = {
@@ -36,12 +38,12 @@ LAENDER = {
 }
 
 
-def lesen(url: str, offline: str | None, n: int) -> str:
+def lesen(url: str, offline: str | None) -> str:
     if offline:
-        return open(os.path.join(offline, f"p{n}.html"), encoding="utf-8", errors="replace").read()
+        return open(offline, encoding="utf-8").read()
     for versuch in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-DE"})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-DE", "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
@@ -63,46 +65,36 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
-ROW = re.compile(r'<tr>\s*<th scope="row">(.*?)</th>\s*<td class="alignRight">(.*?)</td>\s*<td>(.*?)</td>', re.S)
-
-
-def seite(s: str):
-    out = []
-    for m in ROW.finditer(s):
-        name = text(m.group(1))
-        roh = text(m.group(2))
-        gm = re.match(r"^(\d+),(\d+)\s*%$", roh)
-        zb = float(f"{gm.group(1)}.{gm.group(2)}") if gm else None
-        offen = text(m.group(3))
-        if offen == "bundesweit":
-            art, laender = "bundesweit", sorted(LAENDER.values())
-        elif offen.startswith("betriebsbezogen"):
-            art, laender = "betrieblich", []
-        elif offen.startswith("branchenbezogen"):
-            art, laender = "branche", []
-        else:
-            namen = [x.strip() for x in offen.split(",")]
-            unbekannt = [x for x in namen if x not in LAENDER]
-            if unbekannt:
-                raise SystemExit(f"Bundesland unbekannt bei {name}: {unbekannt}")
-            art, laender = "regional", sorted(LAENDER[x] for x in namen)
-        out.append({"id": slug(name), "name": name, "zb": zb, "zb_text": roh, "art": art, "laender": laender})
-    return out
+def kasse(r: dict) -> dict:
+    name = text(r["name"])  # l'API écrit « Sachsen und  Thüringen » avec deux espaces
+    roh = text(r["zusatzbeitrag"])  # « 2,98 % » ou « wird nicht erhoben »
+    gm = re.match(r"^(\d+),(\d+)\s*%$", roh)
+    zb = float(f"{gm.group(1)}.{gm.group(2)}") if gm else None
+    offen = text(r["available"])
+    if offen == "bundesweit":
+        art, laender = "bundesweit", sorted(LAENDER.values())
+    elif offen.startswith("betriebsbezogen"):
+        art, laender = "betrieblich", []
+    elif offen.startswith("branchenbezogen"):
+        art, laender = "branche", []
+    else:
+        namen = [x.strip() for x in offen.split(",")]
+        unbekannt = [x for x in namen if x not in LAENDER]
+        if unbekannt:
+            raise SystemExit(f"Bundesland unbekannt bei {name}: {unbekannt}")
+        art, laender = "regional", sorted(LAENDER[x] for x in namen)
+    return {"id": slug(name), "name": name, "zb": zb, "zb_text": roh, "art": art, "laender": laender}
 
 
 def main() -> int:
     offline = sys.argv[sys.argv.index("--offline") + 1] if "--offline" in sys.argv else None
-    erste = lesen(BASE, offline, 1)
-    stand = re.search(r"(\d+) Ergebnisse \(Stand: (\d\d)\.(\d\d)\.(\d{4})\)", text(erste))
-    if not stand:
-        print("Kein Stand-Datum auf der Seite gefunden: Aufbau geändert?", file=sys.stderr)
+    try:
+        results = json.loads(lesen(BASE, offline))["results"]
+    except (ValueError, KeyError, TypeError) as e:
+        print(f"Antwort der API nicht lesbar ({e}): Aufbau geändert?", file=sys.stderr)
         return 1
-    anzahl = int(stand.group(1))
-    stand_iso = f"{stand.group(4)}-{stand.group(3)}-{stand.group(2)}"
-    seiten = max(int(x) for x in re.findall(r"pageNo=(\d+)", erste))
-    kassen = seite(erste)
-    for n in range(2, seiten + 1):
-        kassen += seite(lesen(f"{BASE}?pageNo={n}", offline, n))
+    kassen = [kasse(r) for r in results]
+    anzahl = len(results)
     ids = [k["id"] for k in kassen]
     if len(set(ids)) != len(ids):
         print("Doppelte Kennungen in der Liste", file=sys.stderr)
@@ -116,6 +108,7 @@ def main() -> int:
     hist_pfad = os.path.join(DATA, "kassen-historie.json")
     hist = json.load(open(hist_pfad, encoding="utf-8")) if os.path.exists(hist_pfad) else {"_quelle": BASE, "ereignisse": []}
     heute = dt.date.today().isoformat()
+    stand_iso = heute  # l'API n'a pas de date « Stand » : taux valables le jour de lecture
     neu = {k["id"]: k for k in kassen}
     if alt:
         vorher = {k["id"]: k for k in alt["kassen"]}
@@ -143,6 +136,8 @@ def main() -> int:
                    "stand": stand_iso, "anzahl": len(kassen), "kassen": kassen},
                   open(pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump(hist, open(hist_pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not geaendert:
+        stand_iso = alt["stand"]  # liste identique : la date reste celle du dernier changement
     json.dump({"abgerufen_am": heute, "stand_gkv": stand_iso, "anzahl": len(kassen)},
               open(os.path.join(DATA, "kassen-abruf.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(kassen)} Kassen, Stand {stand_iso}, {'geändert' if geaendert else 'unverändert'}")

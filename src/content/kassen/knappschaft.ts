@@ -2,7 +2,7 @@ import { defineGuide } from '../../lib/guide-types';
 import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
 import { offen } from '../../lib/engine/kassen';
 import { rentner } from '../../lib/engine/beitrag';
-import { J, DE, EN } from '../../lib/fmt';
+import { P, J, DE, EN } from '../../lib/fmt';
 
 /** KNAPPSCHAFT: eigene Kassenart, Teil der Deutschen Rentenversicherung Knappschaft-Bahn-See. Zahlen aus Liste und Motor. */
 const ID = 'knappschaft';
@@ -36,7 +36,7 @@ export default defineGuide({
       { q: 'Kann jeder Mitglied der KNAPPSCHAFT werden?', a: 'Ja. Früher war sie Bergleuten und ihren Familien vorbehalten, heute steht sie laut Liste des GKV-Spitzenverbands bundesweit jedem offen, der gesetzlich versichert ist oder wird. Wie bei jeder Kasse darf sie niemanden wegen Alter oder Gesundheit ablehnen. Der Antrag geht direkt an die KNAPPSCHAFT, die den Wechsel an die bisherige Kasse meldet.' },
       { q: 'Wie viel kostet mich die KNAPPSCHAFT im Vergleich zur günstigsten Kasse?', a: `Bei ${DE.eur(BEISPIEL.lohn)} brutto und einem Kind ${DE.eur(p.proJahrVsBilligste)} im Jahr mehr als bei ${p.billigste.kurz} (${DE.pk(p.billigste.zb!)}), wenn diese in Ihrem Land wählbar ist. Bei ${DE.eur(BEISPIEL.lohnNiedrig)} brutto ist der Abstand kleiner, an der Beitragsbemessungsgrenze mit ${DE.eur(p.proJahrVsBilligsteBbg)} am größten. Der Rechner oben zeigt die Rangliste Ihres Landes.` },
       { q: 'Ich bin Rentner bei der KNAPPSCHAFT. Lohnt sich ein Wechsel?', a: `Bei ${DE.eur(1600)} Rente zahlen Sie dort ${DE.eur(renten[1].k)} im Monat, bei ${p.billigste.kurz} ${DE.eur(renten[1].b)}; das sind ${DE.eur(Math.round((renten[1].k - renten[1].b) * 12))} im Jahr. Die Rentenversicherung zieht den neuen Satz zwei Monate nach Beginn der neuen Mitgliedschaft ab. Prüfen Sie vorher, ob Sie Leistungen nutzen, die nur die KNAPPSCHAFT in ihrer Satzung anbietet.` },
-      { q: 'Erhöht die KNAPPSCHAFT 2027?', a: `Das entscheidet ihr Verwaltungsrat, in der Regel im Dezember; die amtliche Liste zeigt den neuen Satz am Tag, an dem er gilt. Der Schätzerkreis hat für 2027 einen rechnerischen Durchschnitt von ${DE.pz(J(2027).zb_durchschnitt)} ermittelt. Erhöht die KNAPPSCHAFT, können Mitglieder auch während der zwölf Monate Bindung wechseln.` },
+      { q: 'Erhöht die KNAPPSCHAFT 2027?', a: `Das entscheidet ihr Verwaltungsrat, in der Regel im Dezember; die amtliche Liste zeigt den neuen Satz am Tag, an dem er gilt. Das Bundesgesundheitsministerium hat den durchschnittlichen Zusatzbeitragssatz für 2027 am ${DE.datum(P.jahre['2027'].zb_festgelegt_am)} auf ${DE.pz(J(2027).zb_durchschnitt)} festgelegt. Erhöht die KNAPPSCHAFT, können Mitglieder auch während der zwölf Monate Bindung wechseln.` },
     ],
     body: (h) => `
 <h2>Eine Kasse mit eigener Geschichte</h2>
@@ -69,7 +69,7 @@ ${h.table(['Lage', 'Grundlage', 'Ihr Anteil im Monat'], [
       { q: 'Can anyone join KNAPPSCHAFT?', a: 'Yes. It used to be reserved for miners and their families; today, according to the GKV-Spitzenverband list, it is open nationwide to anyone who is or becomes statutorily insured. Like every fund, it may not refuse anyone because of age or health. You apply directly to KNAPPSCHAFT, which informs your current fund of the switch.' },
       { q: 'How much more does KNAPPSCHAFT cost than the cheapest fund?', a: `On ${EN.eur(BEISPIEL.lohn)} gross with one child, ${EN.eur(p.proJahrVsBilligste)} a year more than ${p.billigste.kurz} (${EN.pk(p.billigste.zb!)}), if that fund is open in your state. On ${EN.eur(BEISPIEL.lohnNiedrig)} gross the gap is smaller, and largest at the contribution ceiling with ${EN.eur(p.proJahrVsBilligsteBbg)}. The calculator above shows the ranking for your state.` },
       { q: 'I am a pensioner with KNAPPSCHAFT. Is switching worth it?', a: `On a ${EN.eur(1600)} pension you pay ${EN.eur(renten[1].k)} a month there and ${EN.eur(renten[1].b)} at ${p.billigste.kurz}; that is ${EN.eur(Math.round((renten[1].k - renten[1].b) * 12))} a year. The pension insurance deducts the new rate two months after the new membership starts. Check first whether you use benefits that only KNAPPSCHAFT offers in its statutes.` },
-      { q: 'Will KNAPPSCHAFT raise its rate in 2027?', a: `Its board decides, usually in December, and the official list shows the new rate on the day it applies. The estimating group arrived at an arithmetic average of ${EN.pz(J(2027).zb_durchschnitt)} for 2027. If KNAPPSCHAFT raises its rate, members can switch even during the twelve-month lock-in.` },
+      { q: 'Will KNAPPSCHAFT raise its rate in 2027?', a: `Its board decides, usually in December, and the official list shows the new rate on the day it applies. The Federal Health Ministry set the average additional rate for 2027 at ${EN.pz(J(2027).zb_durchschnitt)} on ${EN.datum(P.jahre['2027'].zb_festgelegt_am)}. If KNAPPSCHAFT raises its rate, members can switch even during the twelve-month lock-in.` },
     ],
     body: (h) => `
 <h2>A fund with its own history</h2>

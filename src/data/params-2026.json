@@ -1,7 +1,7 @@
 {
   "_lisezmoi": "Alle Rechtswerte des Rechners. Nie fest im Code oder im Text (RECETTE §4, §17.4). Jeder Wert ist an der zitierten amtlichen Quelle nachgelesen; 2027 ist als vorläufig markiert, solange Verordnung oder Bekanntmachung fehlen. Die Zusatzbeiträge der einzelnen Kassen stehen in kassen.json (täglicher Abruf).",
   "year": 2026,
-  "retrieved_at": "2026-10-15",
+  "retrieved_at": "2026-11-22",
   "valid_from": "2026-01-01",
   "valid_to": "2027-12-31",
   "jahre": {
