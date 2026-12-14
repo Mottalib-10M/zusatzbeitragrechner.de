@@ -1,4 +1,5 @@
 /** Gemeinsame Bausteine der Rechner: Rechenzeilen, Ergebnis-Kopf, Rechenweg, Aktionen (Kopieren, Link, Drucken). */
+import { lienPartage } from '../../lib/url-state';
 import { useEffect, useRef, useState } from 'react';
 import { formatMoney, formatPercent, formatNumber, formatDecimal } from '../../lib/format';
 
@@ -47,7 +48,7 @@ export function Rechenweg({ lang, steps }: { lang: L; steps: string[] }) {
 export function Aktionen({ lang, text }: { lang: L; text: () => string }) {
   const [done, setDone] = useState('');
   const copy = (what: 'text' | 'link') => {
-    const s = what === 'text' ? `${text()} · ${window.location.href}` : window.location.href;
+    const s = what === 'text' ? `${text()} · ${lienPartage()}` : lienPartage();
     navigator.clipboard?.writeText(s).then(() => { setDone(what); setTimeout(() => setDone(''), 1500); });
   };
   const b = 'rounded-md border border-navy-300 bg-white px-3 py-1.5 text-sm font-medium text-navy-800 hover:bg-navy-50';
