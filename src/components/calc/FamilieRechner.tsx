@@ -5,7 +5,7 @@ import Toggle from '../ui/Toggle';
 import { Kopf, Zeilen, Aktionen, Rechenweg, kasten, rahmen, raster, tx, fm, type L, type Zeile } from './kit';
 import { janeinOpt, jahrOpt } from './opts';
 import { familienversicherung } from '../../lib/engine/beitrag';
-import { J, P, type Jahr } from '../../lib/engine/params';
+import { J, P, jahrAm, type Jahr } from '../../lib/engine/params';
 import { readParams, num, str, updateURL } from '../../lib/url-state';
 
 interface Props { lang: L; methodHref?: string }
@@ -20,7 +20,7 @@ export default function FamilieRechner({ lang, methodHref }: Props) {
   const [kind12, setKind12] = useState('0');
   useEffect(() => {
     const u = readParams(window.location.search);
-    setEinkommen(num(u, 'e', 450)); setMinijob(str(u, 'm', '0')); const j = num(u, 'j', 2026); if (j === 2026 || j === 2027) setJahr(j);
+    setEinkommen(num(u, 'e', 450)); setMinijob(str(u, 'm', '0')); const j = num(u, 'j', jahrAm(new Date().toISOString().slice(0, 10))); if (j === 2026 || j === 2027) setJahr(j);
     setWer(str(u, 'w', 'ehe')); setBrutto(num(u, 'b', 4200)); setKind12(str(u, 'k', '0'));
   }, []);
   useEffect(() => { updateURL({ e: einkommen, m: minijob, j: jahr, w: wer, b: brutto, k: kind12 }); }, [einkommen, minijob, jahr, wer, brutto, kind12]);

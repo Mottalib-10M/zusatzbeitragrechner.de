@@ -11,7 +11,7 @@ import { Kopf, Zeilen, Aktionen, Rechenweg, kasten, rahmen, raster, tx, fm, type
 import { statusOpt, elternOpt, landOpt, kassenOpt, jahrOpt, hinweisText } from './opts';
 import { beitrag, type Status, type Eltern, type Eingabe } from '../../lib/engine/beitrag';
 import { KASSEN, rangliste, kasse as kasseById, LAND_NAME, LAENDER, type Land } from '../../lib/engine/kassen';
-import { J, type Jahr } from '../../lib/engine/params';
+import { J, jahrAm, type Jahr } from '../../lib/engine/params';
 import { wechsel, iso } from '../../lib/engine/wechsel';
 import { readParams, num, str, updateURL } from '../../lib/url-state';
 import { displayDate } from '../../lib/format';
@@ -46,9 +46,10 @@ export default function BeitragsRechner({ lang, preset = {}, methodHref, kassenH
     const l = str(u, 'l', preset.land ?? DEF.land) as Land; if ((LAENDER as readonly string[]).includes(l)) setLand(l);
     const k = str(u, 'k', preset.kasse ?? DEF.kasse); if (KASSEN.some((x) => x.id === k && x.zb !== null)) setKid(k);
     const el = str(u, 'el', eltern) as Eltern; setEltern(el);
-    const j = num(u, 'j', preset.jahr ?? DEF.jahr); if (j === 2026 || j === 2027) setJahr(j);
+    const t = new Date().toISOString().slice(0, 10); setHeute(t);
+    // Ab 1.1.2027 rechnet der Rechner von selbst mit 2027 (Vorgabe folgt dem Datum, nicht dem Build).
+    const j = num(u, 'j', preset.jahr ?? jahrAm(t)); if (j === 2026 || j === 2027) setJahr(j);
     setBetriebsrente(num(u, 'br', 0)); setKrankengeld(str(u, 'kg', '0') === '1');
-    setHeute(new Date().toISOString().slice(0, 10));
   }, []);
   useEffect(() => { updateURL({ st: status, e: einkommen, l: land, k: kid, el: eltern, j: jahr, br: betriebsrente || undefined, kg: krankengeld ? 1 : undefined }); }, [status, einkommen, land, kid, eltern, jahr, betriebsrente, krankengeld]);
 
@@ -115,7 +116,7 @@ export default function BeitragsRechner({ lang, preset = {}, methodHref, kassenH
           <Kopf label={tx(lang, `Ihr Beitrag bei ${eigene.kurz}, ${jahr}`, `Your contribution at ${eigene.kurz}, ${jahr}`)} wert={f.eur(r.selbst, 2)}
             unter={tx(lang, `im Monat · Zusatzbeitrag ${f.pz(eigene.zb ?? 0)}`, `a month · additional rate ${f.pz(eigene.zb ?? 0)}`)} />
           <Zeilen rows={rows} />
-          {jahr === 2027 && <p className="mt-2 text-xs text-navy-600">{tx(lang, 'Die Kassen legen ihre Zusatzbeiträge für 2027 erst zum Jahreswechsel fest: gerechnet wird mit den Sätzen von 2026 und den Rechengrößen 2027.', 'Funds set their 2027 additional rates only around the turn of the year: this uses the 2026 rates with the 2027 thresholds.')}</p>}
+          {jahr === 2027 && heute < '2027' && <p className="mt-2 text-xs text-navy-600">{tx(lang, 'Die Kassen legen ihre Zusatzbeiträge für 2027 erst zum Jahreswechsel fest: gerechnet wird mit den Sätzen von 2026 und den Rechengrößen 2027.', 'Funds set their 2027 additional rates only around the turn of the year: this uses the 2026 rates with the 2027 thresholds.')}</p>}
           {best && (
             <p className="mt-4 rounded-lg bg-white p-3 text-sm text-navy-800">
               {sparen > 0

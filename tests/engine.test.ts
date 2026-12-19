@@ -196,3 +196,19 @@ describe('Kassenliste', () => {
     const s = statistik(offen()); expect(s.min).toBeLessThanOrEqual(s.median); expect(s.median).toBeLessThanOrEqual(s.max);
   });
 });
+
+describe('Rechenjahr der Liste (Vorgabe nach Datum, Sachsen)', () => {
+  it('bis 31.12.2026 wird 2026 gerechnet, ab 1.1.2027 das Jahr 2027', async () => {
+    const { jahrAm } = await import('../src/lib/engine/params');
+    expect(jahrAm('2026-12-31')).toBe(2026); expect(jahrAm('2027-01-01')).toBe(2027);
+  });
+  it('7.000 € brutto, 3,50 %: 2026 gedeckelt bei 5.812,50 €, 2027 bei 6.375 € (KV) und 6.075 € (PV)', () => {
+    const a = angestellt({ brutto: 7000, zb: 3.5, jahr: 2026, eltern: 'k1' }).selbst;
+    const b = angestellt({ brutto: 7000, zb: 3.5, jahr: 2027, eltern: 'k1' }).selbst;
+    near(a, 630.66); near(b, 686.29);
+  });
+  it('Arbeitsort Sachsen, 4.000 €: 20 € mehr im Monat (0,5 Punkte Pflege)', () => {
+    const o = { brutto: 4000, zb: 3.5, jahr: 2026 as const, eltern: 'k1' as const };
+    near(angestellt({ ...o, sachsen: true }).selbst - angestellt(o).selbst, 20);
+  });
+});

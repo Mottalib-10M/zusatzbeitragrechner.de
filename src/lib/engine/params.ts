@@ -3,6 +3,8 @@ import raw from '../../data/params-2026.json';
 
 export type Jahr = 2026 | 2027;
 export const JAHRE: Jahr[] = [2026, 2027];
+/** Rechenjahr zu einem ISO-Datum (JJJJ-MM-TT): ab dem 1. Januar 2027 gilt 2027. */
+export const jahrAm = (tag: string): Jahr => (tag >= '2027' ? 2027 : 2026);
 export type Params = typeof raw;
 export type SourceKey = keyof typeof raw.sources;
 export const P: Params = raw;

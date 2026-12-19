@@ -2,6 +2,6 @@
  "_regel": "Zusatzbeitragssätze 2027, die Kassen selbst angekündigt haben (nur Pressemitteilungen der Kassen, jede Zeile gegen ihre Quelle gelesen). Ab dem 1. Januar 2027 gilt allein die Liste des GKV-Spitzenverbands: nach der Kontrolle die Liste leeren.",
  "kassen": [
   {"id": "betriebskrankenkasse-mobil", "zb_2027": 3.69, "status": "beschlossen", "datum": "2026-12-08", "quelle_url": "https://mobil-krankenkasse.de/unternehmen/presse/pressemeldungen/Zusatzbeitragssatz-2027.html", "gelesen_am": "2026-12-10"},
-  {"id": "techniker-krankenkasse", "zb_2027": 2.69, "status": "vorgeschlagen", "datum": "2026-12-18", "quelle_url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-2229450", "gelesen_am": "2026-12-10"}
+  {"id": "techniker-krankenkasse", "zb_2027": 2.69, "status": "beschlossen", "datum": "2026-12-18", "quelle_url": "https://www.tk.de/presse/themen/gesundheitssystem/selbstverwaltung/zusatzbeitrag-2027-stabil-2231500", "gelesen_am": "2026-12-19"}
  ]
 }
