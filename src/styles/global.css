@@ -40,6 +40,8 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   .tableau-defile.fin { box-shadow: none; }
   [data-indice-defilement]::before { content:"Swipe to see the whole table →"; display:block; position:sticky; inset-inline-start:0; width:max-content; margin-bottom:.15rem; font-size:.8rem; line-height:1.25; color:#475569; }
   :lang(de) [data-indice-defilement]::before { content:"Tabelle seitlich wischen →"; }
+  /* L'indice prend la place de la marge du haut : sinon marge + indice = 49 px de blanc avant le tableau (check-layout, 179 trous). */
+  [data-indice-defilement] { margin-top: 0 !important; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
