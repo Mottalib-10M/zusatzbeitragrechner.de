@@ -5,17 +5,23 @@
  * par défaut du build (§17.5) ; `data-chrome` : le texte du widget ne compte ni dans les mots ni
  * dans la comparaison entre pages.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { getSpec } from '../../lib/mini-specs';
+import { jahrAm } from '../../lib/engine/params';
+
+declare const __BUILD_DAY__: string;
 
 interface Props { kind: string; lang?: string; href?: string; defaults?: Record<string, number>; lead?: boolean }
 
 export default function MiniSim({ kind, lang = 'de', href, defaults = {}, lead = false }: Props) {
   const spec = getSpec(kind, lang);
   const [v, setV] = useState<Record<string, number>>(() => Object.fromEntries(spec.inputs.map((i) => [i.id, defaults[i.id] ?? i.def])));
-  const out = useMemo(() => spec.run(v), [v, spec]);
+  // Erster Render = Tag des Builds (RECETTE §17.4); das heutige Rechenjahr erst im useEffect.
+  const [jahr, setJahr] = useState<number>(jahrAm(__BUILD_DAY__));
+  useEffect(() => { setJahr(jahrAm(new Date().toISOString().slice(0, 10))); }, []);
+  const out = useMemo(() => spec.run({ ...v, jahr }), [v, spec, jahr]);
   const set = (id: string) => (x: number) => setV((o) => ({ ...o, [id]: x }));
   return (
     <div data-chrome data-mini={kind} className={`not-prose rechner-mini ${lead ? 'mb-8 mt-0' : 'my-8'} rounded-xl border border-navy-200 border-l-4 border-l-accent-600 bg-white p-4 sm:p-5`}>

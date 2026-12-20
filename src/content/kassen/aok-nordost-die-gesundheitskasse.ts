@@ -59,7 +59,7 @@ ${h.table(['Lage', 'Grundlage', 'Ihr Anteil im Monat'], [
   ['Selbstständig', h.eur(BEISPIEL.gewinn), h.eur(p.selbst)],
   ['Studium', h.eur(w.bafoeg_bedarf), h.eur(p.student)],
 ], '2026, ein Kind; selbstständig ohne Krankengeld', ['l', 'r', 'r'])}
-<p>Am stärksten trifft der Satz Selbstständige und Gutverdienende: Wer an der Beitragsbemessungsgrenze verdient, zahlt bei der günstigsten bundesweit wählbaren Kasse ${h.eur(p.proJahrVsBilligsteBbg)} im Jahr weniger. Studierende zahlen auf den festen BAföG-Bedarf und merken den Unterschied kaum.</p>
+<p>Am stärksten trifft der Satz Selbstständige und Gutverdienende: Wer an der Beitragsbemessungsgrenze verdient, zahlt bei der günstigsten bundesweit wählbaren Kasse ${h.eur(p.proJahrVsBilligsteBbg)} (${w.jahr}) im Jahr weniger. Studierende zahlen auf den festen BAföG-Bedarf und merken den Unterschied kaum.</p>
 <h2>Was 2027 auf Gutverdienende zukommt</h2>
 <p>Unabhängig davon, ob die AOK Nordost ihren Satz ändert, steigt 2027 die Beitragsbemessungsgrenze der Krankenversicherung auf ${h.eur(w27.bbgKv)} im Monat (Rechengrößenverordnung 2027, vom Bundesrat am 20. November 2026 gebilligt). Wer so viel oder mehr verdient, zahlt bei unverändertem Satz dann ${h.eur(max27)} statt ${h.eur(max26)} im Monat, also ${h.eur(Math.round((max27 - max26) * 12))} im Jahr mehr. In der Pflege bleibt die Grenze nach geltendem Recht niedriger. Der neue Satz der Kasse für 2027 erscheint in der amtlichen Liste erst am Tag, an dem er gilt; bis dahin rechnet der Rechner mit dem heutigen.</p>
 <h2>Wechseln im Nordosten</h2>
@@ -93,7 +93,7 @@ ${h.table(['Situation', 'Base', 'Your share a month'], [
   ['Self-employed', h.eur(BEISPIEL.gewinn), h.eur(p.selbst)],
   ['Student', h.eur(w.bafoeg_bedarf), h.eur(p.student)],
 ], '2026, one child; self-employed without sick pay', ['l', 'r', 'r'])}
-<p>The rate hits the self-employed and high earners hardest: anyone at the contribution ceiling pays ${h.eur(p.proJahrVsBilligsteBbg)} a year less at the cheapest nationwide fund. Students pay on the fixed BAföG need rate and barely notice the difference.</p>
+<p>The rate hits the self-employed and high earners hardest: anyone at the contribution ceiling pays ${h.eur(p.proJahrVsBilligsteBbg)} (${w.jahr}) a year less at the cheapest nationwide fund. Students pay on the fixed BAföG need rate and barely notice the difference.</p>
 <h2>What 2027 brings for higher earners</h2>
 <p>Whether or not AOK Nordost changes its rate, the health insurance contribution ceiling rises to ${h.eur(w27.bbgKv)} a month in 2027 (2027 reference values ordinance, approved by the Bundesrat on 20 November 2026). Anyone earning that much or more will then pay ${h.eur(max27)} instead of ${h.eur(max26)} a month at an unchanged rate, ${h.eur(Math.round((max27 - max26) * 12))} more a year. For care insurance the ceiling stays lower under current law. The fund’s new 2027 rate appears in the official list only on the day it applies; until then the calculator uses today’s.</p>
 <h2>Switching in the north-east</h2>

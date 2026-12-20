@@ -1,6 +1,7 @@
 /** Gemeinsame Helfer der Mini-Rechner (vom Register ignoriert: Präfix „_“). */
 import { formatMoney, formatNumber, formatDecimal } from '../format';
 import { KASSEN } from '../engine/kassen';
+import { jahrAm, type Jahr } from '../engine/params';
 export type L = 'de' | 'en';
 export const T = <A>(l: L, de: A, en: A) => (l === 'en' ? en : de);
 export const eur = (x: number, l: L, d?: number) => formatMoney(x, d ?? 0, l);
@@ -24,3 +25,6 @@ export const KASSEN_MIT_SATZ = KASSEN.filter((k) => k.zb !== null).sort((a, b) =
 export const kassenOpt = (l: L) => KASSEN_MIT_SATZ.map((k, i) => ({ value: String(i), label: `${k.kurz} (${pk(k.zb!, l)})` }));
 export const kassenIndex = (id: string) => KASSEN_MIT_SATZ.findIndex((k) => k.id === id);
 export type Rows = [string, string][];
+/** Rechenjahr der Mini-Rechner: MiniSim reicht es als `jahr` durch (erster Render = Tag des Builds, RECETTE §17.4, dann das
+ *  laufende Jahr: 2027 ab dem 1. Januar 2027, wie in den großen Rechnern); ohne Angabe gilt das heutige Datum. */
+export const jahrVon = (x?: number): Jahr => (x === 2026 || x === 2027 ? x : jahrAm(new Date().toISOString().slice(0, 10)));
