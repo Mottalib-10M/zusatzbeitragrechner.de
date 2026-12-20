@@ -55,6 +55,11 @@ export const KASSEN: Kasse[] = (data.kassen as Array<Omit<Kasse, 'kurz' | 'kasse
 export const STAND = data.stand as string;
 export const ABRUF = abruf as { abgerufen_am: string; stand_gkv: string; anzahl: number };
 export const HISTORIE = historie as { ereignisse: Array<Record<string, unknown>> };
+/** Letzte Satzänderung einer Kasse im Protokoll (jüngstes Ereignis „satz“): Tag, an dem der Satz in der amtlichen Liste steht, und der Satz davor. */
+export const letzteSatzAenderung = (id: string, ereignisse: Array<Record<string, unknown>> = HISTORIE.ereignisse) =>
+  ereignisse.filter((e) => e.art === 'satz' && e.id === id).sort((a, b) => String(a.datum).localeCompare(String(b.datum))).pop() as { datum: string; alt: number; neu: number } | undefined;
+/** Länder, in denen beide Kassen wählbar sind (leer: kein gemeinsames Land, oder eine Kasse nur für Beschäftigte des Betriebs). */
+export const gemeinsameLaender = (a: Pick<Kasse, 'laender'>, b: Pick<Kasse, 'laender'>): Land[] => LAENDER.filter((l) => a.laender.includes(l) && b.laender.includes(l));
 
 export const kasse = (id: string): Kasse => {
   const k = KASSEN.find((x) => x.id === id);

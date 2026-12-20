@@ -1,5 +1,5 @@
 import { defineGuide } from '../../lib/guide-types';
-import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
+import { profil, kostenZeile, BEISPIEL, kLink, chronik } from '../../lib/kassen-daten';
 import { KASSEN } from '../../lib/engine/kassen';
 import { selbststaendig } from '../../lib/engine/beitrag';
 import { J, DE, EN } from '../../lib/fmt';
@@ -58,7 +58,8 @@ ${h.table(['Mitglied', 'Grundlage', 'Eigener Beitrag im Monat'], [
 ], '2026, Pflege mit einem Kind', ['l', 'r', 'r'])}
 <p>Für Selbstständige wirkt jeder Zehntelpunkt Zusatzbeitrag doppelt so stark wie für Angestellte, weil kein Arbeitgeber die Hälfte trägt. An der Bemessungsgrenze von ${h.eur(w.bbgKv, 2)} (${w.jahr}) macht der Unterschied zwischen der IKK classic und ${p.billigste.kurz} mit Krankengeld ${h.eur(meisterSpar)} im Jahr aus. Wie die Beitragsbemessung bei schwankendem Gewinn funktioniert, steht unter ${h.a('krankenkassenbeitrag-selbststaendige', 'Krankenkassenbeitrag für Selbstständige')} und ${h.a('freiwillig-versichert', 'freiwillig versichert')}.</p>
 <h2>Wechseln, ohne den Betrieb zu fragen</h2>
-<p>Beschäftigte wählen ihre Kasse selbst; der Arbeitgeber muss jede Wahl akzeptieren und führt die Beiträge an die neue Kasse ab. Selbstständige stellen den Antrag direkt und legen den letzten Steuerbescheid vor, damit die neue Kasse den Beitrag festsetzen kann. Die neue Mitgliedschaft beginnt am Ersten des dritten Monats nach dem Antrag, nach mindestens zwölf Monaten Mitgliedschaft oder sofort nach einer Erhöhung (${h.a('krankenkasse-wechseln', 'Fristen')}). Wer einen Krankengeld-Wahltarif abgeschlossen hat, ist an diesen gebunden; das Sonderkündigungsrecht gilt dann nicht.</p>`,
+<p>Beschäftigte wählen ihre Kasse selbst; der Arbeitgeber muss jede Wahl akzeptieren und führt die Beiträge an die neue Kasse ab. Selbstständige stellen den Antrag direkt und legen den letzten Steuerbescheid vor, damit die neue Kasse den Beitrag festsetzen kann. Die neue Mitgliedschaft beginnt am Ersten des dritten Monats nach dem Antrag, nach mindestens zwölf Monaten Mitgliedschaft oder sofort nach einer Erhöhung (${h.a('krankenkasse-wechseln', 'Fristen')}). Wer einen Krankengeld-Wahltarif abgeschlossen hat, ist an diesen gebunden; das Sonderkündigungsrecht gilt dann nicht.</p>
+${chronik(h, ID)}`,
   },
   en: {
     slug: 'ikk-classic-additional-contribution',
@@ -90,6 +91,7 @@ ${h.table(['Member', 'Base', 'Own contribution a month'], [
 ], '2026, care insurance with one child', ['l', 'r', 'r'])}
 <p>For the self-employed every tenth of a point of additional rate weighs twice as much as for employees, because no employer pays half. At the ceiling of ${h.eur(w.bbgKv, 2)} (${w.jahr}) the difference between IKK classic and ${p.billigste.kurz} with sick pay comes to ${h.eur(meisterSpar)} a year. How contributions are assessed when profits fluctuate is explained under ${h.a('krankenkassenbeitrag-selbststaendige', 'health insurance for the self-employed')} and ${h.a('freiwillig-versichert', 'voluntary membership')}.</p>
 <h2>Switching without asking the business</h2>
-<p>Employees choose their fund themselves; the employer must accept any choice and pays contributions to the new fund. The self-employed apply directly and enclose their latest tax assessment so the new fund can set the contribution. The new membership starts on the first day of the third month after the application, after at least twelve months of membership or straight after a rate rise (${h.a('krankenkasse-wechseln', 'deadlines')}). Anyone who has taken out an optional sick-pay tariff is bound by it; the special termination right does not apply then.</p>`,
+<p>Employees choose their fund themselves; the employer must accept any choice and pays contributions to the new fund. The self-employed apply directly and enclose their latest tax assessment so the new fund can set the contribution. The new membership starts on the first day of the third month after the application, after at least twelve months of membership or straight after a rate rise (${h.a('krankenkasse-wechseln', 'deadlines')}). Anyone who has taken out an optional sick-pay tariff is bound by it; the special termination right does not apply then.</p>
+${chronik(h, ID)}`,
   },
 });

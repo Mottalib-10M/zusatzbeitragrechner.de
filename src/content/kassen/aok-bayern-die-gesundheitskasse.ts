@@ -1,5 +1,5 @@
 import { defineGuide } from '../../lib/guide-types';
-import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
+import { profil, kostenZeile, BEISPIEL, kLink, chronik } from '../../lib/kassen-daten';
 import { kasse, KASSEN, rangliste } from '../../lib/engine/kassen';
 import { J, DE, EN } from '../../lib/fmt';
 
@@ -56,7 +56,8 @@ ${h.table(['Fall', 'Bemessung', 'Ihr Anteil im Monat'], [
 ], '2026, Pflege mit einem Kind', ['l', 'r', 'r'])}
 <p>In Bayern teilen sich Beschäftigte und Arbeitgeber auch die Pflegeversicherung hälftig; die sächsische Sonderregel gilt nicht. Ein Wechsel von der AOK zu einer günstigeren Kasse spart beim Durchschnittslohn wenig, für Selbstständige mit hohem Gewinn mehr, weil sie den ganzen Zusatzbeitrag tragen. Alle in Bayern wählbaren Kassen stehen in der ${h.a('zusatzbeitrag-liste', 'Liste der Zusatzbeiträge nach Land')}.</p>
 <h2>Wenn sich der Satz ändert</h2>
-<p>Ihren Satz für 2027 beschließt der Verwaltungsrat der AOK Bayern im Herbst oder Winter; in der amtlichen Liste steht er erst ab dem Tag, an dem er gilt. Steigt er, haben Mitglieder ein Sonderkündigungsrecht bis zum Ende des Monats der Erhöhung, auch innerhalb der ersten zwölf Monate. Senkt die Kasse ihn, profitieren Sie ohne eigenes Zutun ab dem Monat der Senkung; ein Antrag ist nicht nötig. Den genauen Wechseltermin rechnet der ${h.a('krankenkasse-wechseln', 'Fristenrechner')}.</p>`,
+<p>Ihren Satz für 2027 beschließt der Verwaltungsrat der AOK Bayern im Herbst oder Winter; in der amtlichen Liste steht er erst ab dem Tag, an dem er gilt. Steigt er, haben Mitglieder ein Sonderkündigungsrecht bis zum Ende des Monats der Erhöhung, auch innerhalb der ersten zwölf Monate. Senkt die Kasse ihn, profitieren Sie ohne eigenes Zutun ab dem Monat der Senkung; ein Antrag ist nicht nötig. Den genauen Wechseltermin rechnet der ${h.a('krankenkasse-wechseln', 'Fristenrechner')}.</p>
+${chronik(h, ID)}`,
   },
   en: {
     slug: 'aok-bayern-additional-contribution',
@@ -88,6 +89,7 @@ ${h.table(['Case', 'Base', 'Your share a month'], [
 ], '2026, care insurance with one child', ['l', 'r', 'r'])}
 <p>In Bavaria employees and employers also split care insurance equally; the Saxon exception does not apply. Moving from the AOK to a cheaper fund saves little at an average wage and more for self-employed members with high profits, who pay the whole additional rate. Every fund open in Bavaria is in the ${h.a('zusatzbeitrag-liste', 'list of additional rates by state')}.</p>
 <h2>When the rate changes</h2>
-<p>AOK Bayern’s board sets the 2027 rate in the autumn or winter; the official list shows it only from the day it applies. If it goes up, members have a special right to leave until the end of the month of the increase, even within their first twelve months. If the fund lowers it, you benefit automatically from that month; no application is needed. The ${h.a('krankenkasse-wechseln', 'deadline calculator')} gives the exact switch date.</p>`,
+<p>AOK Bayern’s board sets the 2027 rate in the autumn or winter; the official list shows it only from the day it applies. If it goes up, members have a special right to leave until the end of the month of the increase, even within their first twelve months. If the fund lowers it, you benefit automatically from that month; no application is needed. The ${h.a('krankenkasse-wechseln', 'deadline calculator')} gives the exact switch date.</p>
+${chronik(h, ID)}`,
   },
 });

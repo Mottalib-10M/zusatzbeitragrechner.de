@@ -67,7 +67,7 @@ ${h.table(['Kassenart', 'Kassen mit Satz', 'niedrigster', 'höchster'], proArt.m
 <h2>Änderungen seit Beginn der Aufzeichnung</h2>
 ${ereignisTabelle(h, 'de')}
 <h2>So lesen Sie die Liste der Krankenkassen</h2>
-<p>Die Spalte „Ihr Beitrag“ rechnet mit dem Bruttolohn im Feld oben, als Beschäftigter mit einem Kind, Kranken- und Pflegeversicherung zusammen; für Rente, Selbstständigkeit oder Studium nutzen Sie den ${h.a('home', 'Beitragsrechner')}. Die Reihenfolge ergibt sich allein aus dem Satz, nicht aus Leistungen oder Service. Wer wechseln will, findet die Fristen im ${h.a('krankenkasse-wechseln', 'Wechsel-Rechner')}. Haben zwei Kassen denselben Satz, teilen sie sich den Rang.</p>`,
+<p>Die Spalte „Ihr Beitrag“ rechnet mit dem Bruttolohn im Feld oben, als Beschäftigter mit einem Kind, Kranken- und Pflegeversicherung zusammen; für Rente, Selbstständigkeit oder Studium nutzen Sie den ${h.a('home', 'Beitragsrechner')}. Die Reihenfolge ergibt sich allein aus dem Satz, nicht aus Leistungen oder Service. Wer wechseln will, findet die Fristen im ${h.a('krankenkasse-wechseln', 'Wechsel-Rechner')}. Haben zwei Kassen denselben Satz, teilen sie sich den Rang. Kreuzen Sie in der Spalte „Vergleich“ zwei Kassen an, zeigt eine Leiste am unteren Rand der Liste den Unterschied im Monat und im Jahr, ohne dass Sie zurückblättern müssen; sind die beiden Kassen nicht im selben Land wählbar, steht das dabei.</p>`,
   },
   en: {
     slug: 'additional-contribution-list',
@@ -95,6 +95,6 @@ ${h.table(['Type', 'Funds with a rate', 'lowest', 'highest'], proArt.map((x) => 
 <h2>Changes since recording began</h2>
 ${ereignisTabelle(h, 'en')}
 <h2>How to read the additional contribution list</h2>
-<p>The “you pay” column uses the gross pay in the field above, as an employee with one child, health and care insurance together; for a pension, self-employment or studies use the ${h.a('home', 'contribution calculator')}. The order comes from the rate alone, not from benefits or service. If you want to switch, the ${h.a('krankenkasse-wechseln', 'switching calculator')} gives the deadlines.</p>`,
+<p>The “you pay” column uses the gross pay in the field above, as an employee with one child, health and care insurance together; for a pension, self-employment or studies use the ${h.a('home', 'contribution calculator')}. The order comes from the rate alone, not from benefits or service. If you want to switch, the ${h.a('krankenkasse-wechseln', 'switching calculator')} gives the deadlines. Tick two funds in the “Compare” column and a bar at the bottom of the list shows the difference a month and a year, without scrolling back up; if the two funds are not open in the same state, it says so.</p>`,
   },
 });

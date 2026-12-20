@@ -1,5 +1,5 @@
 import { defineGuide } from '../../lib/guide-types';
-import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
+import { profil, kostenZeile, BEISPIEL, kLink, chronik } from '../../lib/kassen-daten';
 import { kasse, angekuendigt2027 } from '../../lib/engine/kassen';
 import { P, J, DE, EN } from '../../lib/fmt';
 
@@ -52,7 +52,8 @@ ${h.table(['Lage', 'Grundlage', 'Ihr Anteil im Monat'], [
 ], `2026, mit einem Kind; Studium unter 23`, ['l', 'r', 'r'])}
 <p>Der Zusatzbeitrag macht bei der TK nur einen kleinen Teil des Gesamtbeitrags aus: Bei ${h.eur(BEISPIEL.lohn)} brutto sind es ${h.eur(BEISPIEL.lohn * p.zb / 200)} von Ihrem Anteil, der Rest ist der für alle Kassen gleiche allgemeine Satz und die Pflege. Deshalb liegen zwischen der TK und der teuersten bundesweit wählbaren Kasse bei diesem Lohn ${h.eur(Math.round((kostenZeile(p.teuerste).lohn - p.lohn) * 12))} im Jahr, nicht mehr. Wer viel verdient, spürt den Unterschied stärker, weil der Zusatzbeitrag bis zur Beitragsbemessungsgrenze mitwächst.</p>
 <h2>Wechseln zur TK oder von der TK weg</h2>
-<p>Zur TK wechseln Sie mit einem Mitgliedsantrag bei der TK; sie meldet den Wechsel an Ihre bisherige Kasse. Neue Mitgliedschaft ab dem übernächsten Monatsersten, wenn Sie zwölf Monate gebunden waren oder Ihre Kasse erhöht (${h.a('krankenkasse-wechseln', 'Fristen rechnen')}). Wer schon bei der TK ist und eine günstigere Kasse sucht, findet die Rangliste seines Landes im Rechner oben; die ${h.a('zusatzbeitrag-liste', 'Liste aller Zusatzbeiträge')} zeigt auch die regionalen Kassen; die Hamburger Ersatzkasse steht unter ${h.a('hek-hanseatische-krankenkasse', 'HEK Zusatzbeitrag')}. Ein Wechsel kostet nichts, Behandlungen laufen weiter. Erhöht die TK zum Januar, gilt das ${h.a('sonderkuendigungsrecht', 'Sonderkündigungsrecht')} auch während der zwölf Monate Bindung.</p>`,
+<p>Zur TK wechseln Sie mit einem Mitgliedsantrag bei der TK; sie meldet den Wechsel an Ihre bisherige Kasse. Neue Mitgliedschaft ab dem übernächsten Monatsersten, wenn Sie zwölf Monate gebunden waren oder Ihre Kasse erhöht (${h.a('krankenkasse-wechseln', 'Fristen rechnen')}). Wer schon bei der TK ist und eine günstigere Kasse sucht, findet die Rangliste seines Landes im Rechner oben; die ${h.a('zusatzbeitrag-liste', 'Liste aller Zusatzbeiträge')} zeigt auch die regionalen Kassen; die Hamburger Ersatzkasse steht unter ${h.a('hek-hanseatische-krankenkasse', 'HEK Zusatzbeitrag')}. Ein Wechsel kostet nichts, Behandlungen laufen weiter. Erhöht die TK zum Januar, gilt das ${h.a('sonderkuendigungsrecht', 'Sonderkündigungsrecht')} auch während der zwölf Monate Bindung.</p>
+${chronik(h, 'techniker-krankenkasse')}`,
   },
   en: {
     slug: 'tk-additional-contribution',
@@ -84,6 +85,7 @@ ${h.table(['Situation', 'Base', 'Your share a month'], [
 ], '2026, with one child; student under 23', ['l', 'r', 'r'])}
 <p>The additional rate is only a small part of the total at TK: on ${h.eur(BEISPIEL.lohn)} gross it accounts for ${h.eur(BEISPIEL.lohn * p.zb / 200)} of your share, the rest being the general rate every fund charges plus care insurance. That is why TK and the most expensive nationwide fund are only ${h.eur(Math.round((kostenZeile(p.teuerste).lohn - p.lohn) * 12))} a year apart at this pay. High earners feel the gap more, because the additional rate grows with pay up to the ceiling.</p>
 <h2>Moving to TK or away from it</h2>
-<p>You join TK with a membership application to TK; it notifies your current fund. Membership starts on the first day of the month after next, provided you have been a member for twelve months or your fund raises its rate (${h.a('krankenkasse-wechseln', 'work out the dates')}). If you are with TK and want a cheaper fund, the calculator above ranks every fund open in your state; the ${h.a('zusatzbeitrag-liste', 'full list of additional rates')} also covers regional funds. Switching is free and treatment continues. If TK raises its rate in January, the ${h.a('sonderkuendigungsrecht', 'special termination right')} applies even within the twelve-month lock-in.</p>`,
+<p>You join TK with a membership application to TK; it notifies your current fund. Membership starts on the first day of the month after next, provided you have been a member for twelve months or your fund raises its rate (${h.a('krankenkasse-wechseln', 'work out the dates')}). If you are with TK and want a cheaper fund, the calculator above ranks every fund open in your state; the ${h.a('zusatzbeitrag-liste', 'full list of additional rates')} also covers regional funds. Switching is free and treatment continues. If TK raises its rate in January, the ${h.a('sonderkuendigungsrecht', 'special termination right')} applies even within the twelve-month lock-in.</p>
+${chronik(h, 'techniker-krankenkasse')}`,
   },
 });

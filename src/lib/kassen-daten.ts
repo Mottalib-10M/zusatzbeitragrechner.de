@@ -2,9 +2,10 @@
  * Kennzahlen für Kassen- und Länderseiten, alle aus der Kassenliste und dem Motor. Inhaltsdateien lesen nur
  * hier und schreiben keine Zahl von Hand (RECETTE §17.4): ändert sich ein Satz, ändern sich Texte und Tabellen.
  */
-import { kasse, offen, rangliste, waehlbar, statistik, LAENDER, LAND_NAME, type Land, type Kasse } from './engine/kassen';
+import { kasse, offen, rangliste, waehlbar, statistik, LAENDER, LAND_NAME, STAND, HISTORIE, angekuendigt2027, type Land, type Kasse } from './engine/kassen';
 import { angestellt, rentner, selbststaendig, student } from './engine/beitrag';
 import { J } from './engine/params';
+import type { Helpers } from './guide-types';
 
 const w26 = J(2026);
 /** Beispiel-Einkommen der Seiten: mittlerer Lohn, Rente, Gewinn. Hier einmal festgelegt, nie im Text. */
@@ -82,3 +83,30 @@ import planned from '../../tests/planned-ids.json';
 export const KASSEN_SEITEN = new Set((planned as Array<{ id: string; group: string }>).filter((x) => x.group === 'kassen').map((x) => x.id));
 /** Name einer Kasse, verlinkt, wenn sie eine eigene Seite hat. */
 export const kLink = (h: { a: (id: string, t: string) => string }, k: Kasse) => (KASSEN_SEITEN.has(k.id) ? h.a(k.id, k.kurz) : k.kurz);
+
+/**
+ * Satz einer Kasse im Zeitverlauf (Pilot auf fünf Kassenseiten, 2026-12-20): nur, was belegt ist. Beginn der eigenen
+ * Aufzeichnung, jede seither in der amtlichen Liste erschienene Änderung, der von der Kasse selbst veröffentlichte Satz
+ * für 2027 (mit Quelle) und der heutige Stand. Frühere Jahre stehen hier nicht: sie sind nicht aufgezeichnet.
+ */
+export function chronik(h: Helpers, id: string): string {
+  const de = h.lang === 'de', k = kasse(id);
+  const alle = HISTORIE.ereignisse as Array<{ datum: string; art: string; id?: string; alt?: number; neu?: number }>;
+  const start = alle.find((e) => e.art === 'start')?.datum ?? STAND;
+  const satz = alle.filter((e) => e.art === 'satz' && e.id === id).sort((a, b) => a.datum.localeCompare(b.datum));
+  const a27 = angekuendigt2027(id);
+  const gkv = h.src('gkvListe', de ? 'Liste des GKV-Spitzenverbands' : 'GKV-Spitzenverband list');
+  const rows: string[][] = [
+    [h.date(start), de ? 'Beginn unserer Aufzeichnung' : 'Our recording begins', h.pk(satz.length ? satz[0].alt! : k.zb!), gkv],
+    ...satz.map((e) => [h.date(e.datum), de ? 'neuer Satz in der amtlichen Liste, gilt ab diesem Tag' : 'new rate in the official list, effective that day', `${h.pk(e.alt!)} → ${h.pk(e.neu!)}`, gkv]),
+    [h.date(STAND), de ? 'Stand der amtlichen Liste' : 'Official list as of', h.pk(k.zb!), gkv],
+    ...(a27 ? [[de ? `ab ${h.date('2027-01-01')}` : `from ${h.date('2027-01-01')}`, de ? `${a27.status === 'beschlossen' ? 'beschlossen' : 'vorgeschlagen'} am ${h.date(a27.datum)}, noch nicht in der amtlichen Liste` : `${a27.status === 'beschlossen' ? 'decided' : 'proposed'} on ${h.date(a27.datum)}, not yet in the official list`, h.pk(a27.zb_2027), `<a href="${a27.quelle_url}" target="_blank" rel="nofollow noopener noreferrer">${de ? 'Mitteilung der Kasse' : 'the fund’s announcement'}</a>`]] : []),
+  ];
+  return de
+    ? `<h2>${k.kurz}: Zusatzbeitrag im Zeitverlauf</h2>
+<p>Wir lesen die amtliche Liste jeden Tag und halten jede Änderung mit dem Tag fest, an dem sie dort erscheint; ein neuer Satz steht in der Liste erst ab dem Tag, ab dem er gilt. ${satz.length ? `Seit Beginn der Aufzeichnung hat sich der Satz der ${k.kurz} ${satz.length === 1 ? 'einmal' : `${satz.length}-mal`} geändert.` : `Seit Beginn der Aufzeichnung am ${h.date(start)} ist der Satz der ${k.kurz} unverändert.`} ${a27 ? 'Der Satz für 2027 stammt aus der Mitteilung der Kasse und ist in keiner Rechnung dieser Seite enthalten, solange er nicht in der amtlichen Liste steht.' : 'Einen Satz für 2027 nennen wir erst, wenn die Kasse ihn selbst veröffentlicht hat oder er in der amtlichen Liste steht.'} Sätze aus der Zeit vor der Aufzeichnung führen wir nicht, weil wir sie nicht selbst an der Quelle gelesen haben.</p>
+${h.table(['Datum', 'Ereignis', 'Zusatzbeitrag', 'Quelle'], rows, `${k.kurz}: aufgezeichnete Sätze`, ['l', 'l', 'r', 'l'])}`
+    : `<h2>${k.kurz}: additional rate over time</h2>
+<p>We read the official list every day and record each change with the day it appears there; a new rate enters the list only on the day it takes effect. ${satz.length ? `Since recording began, the ${k.kurz} rate has changed ${satz.length === 1 ? 'once' : `${satz.length} times`}.` : `Since recording began on ${h.date(start)}, the ${k.kurz} rate has not changed.`} ${a27 ? 'The 2027 rate comes from the fund’s own announcement and is not used in any figure on this page until it appears in the official list.' : 'We state a 2027 rate only once the fund has published it itself or it appears in the official list.'} We do not show rates from before our recording, because we did not read them at the source ourselves.</p>
+${h.table(['Date', 'Event', 'Additional rate', 'Source'], rows, `${k.kurz}: recorded rates`, ['l', 'l', 'r', 'l'])}`;
+}

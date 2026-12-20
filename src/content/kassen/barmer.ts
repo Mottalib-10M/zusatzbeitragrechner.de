@@ -1,5 +1,5 @@
 import { defineGuide } from '../../lib/guide-types';
-import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
+import { profil, kostenZeile, BEISPIEL, kLink, chronik } from '../../lib/kassen-daten';
 import { kasse } from '../../lib/engine/kassen';
 import { angestellt } from '../../lib/engine/beitrag';
 import { J, DE, EN } from '../../lib/fmt';
@@ -55,7 +55,8 @@ ${h.table(['Lage', 'Grundlage', 'Ihr Anteil im Monat'], [
 ], '2026, mit einem Kind', ['l', 'r', 'r'])}
 <p>Vom Monatsbeitrag eines Beschäftigten mit ${h.eur(BEISPIEL.lohn)} entfallen ${h.eur(zbAnteil)} auf den Zusatzbeitrag der BARMER; alles andere ist bei jeder Kasse gleich. Selbstständige spüren den Satz doppelt, weil sie ihn ganz tragen. Für sie ist der Unterschied zur günstigsten frei wählbaren Kasse, ${p.billigste.kurz}, bei ${h.eur(BEISPIEL.gewinn)} Gewinn entsprechend größer als bei Angestellten.</p>
 <h2>Erhöhung zum Jahreswechsel: was BARMER-Mitglieder tun können</h2>
-<p>Die BARMER legt ihren Satz für 2027 im Dezember fest. Steigt er, dürfen Sie bis zum Ende des Monats, ab dem der neue Satz gilt, zu einer anderen Kasse gehen, auch wenn Sie noch keine zwölf Monate Mitglied sind (${h.a('sonderkuendigungsrecht', 'Sonderkündigungsrecht')}). Die Kasse muss Sie vorher anschreiben. Mit welchem Termin die neue Mitgliedschaft beginnt, rechnet der ${h.a('krankenkasse-wechseln', 'Fristenrechner')} aus; alle Sätze stehen in der ${h.a('zusatzbeitrag-liste', 'vollständigen Liste')}.</p>`,
+<p>Die BARMER legt ihren Satz für 2027 im Dezember fest. Steigt er, dürfen Sie bis zum Ende des Monats, ab dem der neue Satz gilt, zu einer anderen Kasse gehen, auch wenn Sie noch keine zwölf Monate Mitglied sind (${h.a('sonderkuendigungsrecht', 'Sonderkündigungsrecht')}). Die Kasse muss Sie vorher anschreiben. Mit welchem Termin die neue Mitgliedschaft beginnt, rechnet der ${h.a('krankenkasse-wechseln', 'Fristenrechner')} aus; alle Sätze stehen in der ${h.a('zusatzbeitrag-liste', 'vollständigen Liste')}.</p>
+${chronik(h, 'barmer')}`,
   },
   en: {
     slug: 'barmer-additional-contribution',
@@ -87,6 +88,7 @@ ${h.table(['Situation', 'Base', 'Your share a month'], [
 ], '2026, with one child', ['l', 'r', 'r'])}
 <p>Of the monthly contribution of an employee on ${h.eur(BEISPIEL.lohn)}, ${h.eur(zbAnteil)} is BARMER’s additional rate; everything else is identical at every fund. Self-employed members feel the rate twice as hard because they pay all of it, so for them the gap to the cheapest open fund, ${p.billigste.kurz}, is correspondingly larger on ${h.eur(BEISPIEL.gewinn)} of profit.</p>
 <h2>A rise at the turn of the year: what BARMER members can do</h2>
-<p>BARMER sets its 2027 rate in December. If it goes up, you may leave for another fund until the end of the month the new rate starts, even within your first twelve months (${h.a('sonderkuendigungsrecht', 'special termination right')}). The fund must write to you beforehand. The ${h.a('krankenkasse-wechseln', 'deadline calculator')} gives the start date of a new membership; every rate is in the ${h.a('zusatzbeitrag-liste', 'full list')}.</p>`,
+<p>BARMER sets its 2027 rate in December. If it goes up, you may leave for another fund until the end of the month the new rate starts, even within your first twelve months (${h.a('sonderkuendigungsrecht', 'special termination right')}). The fund must write to you beforehand. The ${h.a('krankenkasse-wechseln', 'deadline calculator')} gives the start date of a new membership; every rate is in the ${h.a('zusatzbeitrag-liste', 'full list')}.</p>
+${chronik(h, 'barmer')}`,
   },
 });

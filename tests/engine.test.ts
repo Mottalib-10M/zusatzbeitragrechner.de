@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { J } from '../src/lib/engine/params';
 import { angestellt, rentner, selbststaendig, student, familienversicherung, ersparnisJahr, pvZuAb, uebergangsbereich } from '../src/lib/engine/beitrag';
 import { wechsel, renteAb } from '../src/lib/engine/wechsel';
-import { KASSEN, rangliste, waehlbar, offen, statistik, kasse, rangIn } from '../src/lib/engine/kassen';
+import { KASSEN, rangliste, waehlbar, offen, statistik, kasse, rangIn, letzteSatzAenderung, gemeinsameLaender } from '../src/lib/engine/kassen';
 
 const near = (a: number, b: number) => expect(Math.abs(a - b), `${a} ≠ ${b}`).toBeLessThanOrEqual(0.011);
 
@@ -210,5 +210,41 @@ describe('Rechenjahr der Liste (Vorgabe nach Datum, Sachsen)', () => {
   it('Arbeitsort Sachsen, 4.000 €: 20 € mehr im Monat (0,5 Punkte Pflege)', () => {
     const o = { brutto: 4000, zb: 3.5, jahr: 2026 as const, eltern: 'k1' as const };
     near(angestellt({ ...o, sachsen: true }).selbst - angestellt(o).selbst, 20);
+  });
+});
+
+describe('Liste: Satzänderungen und Vergleich zweier Kassen', () => {
+  it('zwei Änderungen nacheinander: es zählt die jüngste, mit dem Satz unmittelbar davor', () => {
+    const e = [
+      { datum: '2026-11-01', id: 'x', art: 'satz', alt: 2.98, neu: 3.65 },
+      { datum: '2027-01-01', id: 'x', art: 'satz', alt: 3.65, neu: 3.9 },
+      { datum: '2026-12-01', id: 'y', art: 'satz', alt: 2.5, neu: 2.6 },
+      { datum: '2027-02-01', id: 'x', art: 'oeffnung', alt: ['RP'], neu: ['RP', 'SH'] },
+    ];
+    expect(letzteSatzAenderung('x', e)).toMatchObject({ datum: '2027-01-01', alt: 3.65, neu: 3.9 });
+    expect(letzteSatzAenderung('y', e)).toMatchObject({ datum: '2026-12-01', alt: 2.5 });
+    expect(letzteSatzAenderung('z', e)).toBeUndefined();
+    expect(letzteSatzAenderung('skd-bkk')).toMatchObject({ datum: '2026-11-01', alt: 2.98, neu: 3.65 }); // echtes Protokoll
+  });
+  it('regionale Kasse außerhalb ihrer Region: kein gemeinsames Land', () => {
+    const by = kasse('aok-bayern-die-gesundheitskasse'), no = kasse('aok-nordost-die-gesundheitskasse'), tk = kasse('techniker-krankenkasse');
+    expect(gemeinsameLaender(by, no)).toEqual([]);
+    expect(gemeinsameLaender(by, tk)).toEqual(['BY']);
+    expect(gemeinsameLaender(no, tk).sort()).toEqual(['BB', 'BE', 'MV']);
+    expect(gemeinsameLaender(tk, KASSEN.find((k) => k.art === 'betrieblich')!)).toEqual([]);
+  });
+});
+
+describe('Beitragsbemessungsgrenze auf den Cent, Kranken- und Pflegeversicherung getrennt (3,50 % Zusatzbeitrag, ein Kind)', () => {
+  const r = (brutto: number, jahr: 2026 | 2027) => angestellt({ brutto, zb: 3.5, jahr, eltern: 'k1' });
+  it('2026: eine Grenze für beide, 5.812,50 €', () => {
+    near(r(5812.49, 2026).selbst, 630.65);
+    for (const b of [5812.5, 5812.51]) { near(r(b, 2026).kv.mitglied, 526.03); near(r(b, 2026).pv.mitglied, 104.63); near(r(b, 2026).selbst, 630.66); }
+  });
+  it('2027: Pflege endet bei 6.075 €, Krankenversicherung erst bei 6.375 €', () => {
+    near(r(6074.99, 2027).pv.mitglied, 109.35); near(r(6075, 2027).pv.mitglied, 109.35); near(r(6075.01, 2027).pv.mitglied, 109.35);
+    near(r(6075.01, 2027).kv.mitglied, 549.79); // die Krankenversicherung wächst über 6.075 € weiter
+    near(r(6374.99, 2027).kv.mitglied, 576.94); near(r(6375, 2027).kv.mitglied, 576.94); near(r(6375.01, 2027).kv.mitglied, 576.94);
+    near(r(6375.01, 2027).selbst, 686.29);
   });
 });
