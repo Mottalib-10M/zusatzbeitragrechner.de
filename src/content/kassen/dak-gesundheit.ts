@@ -1,5 +1,5 @@
 import { defineGuide } from '../../lib/guide-types';
-import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
+import { profil, kostenZeile, BEISPIEL, kLink, chronik } from '../../lib/kassen-daten';
 import { kasse } from '../../lib/engine/kassen';
 import { student, selbststaendig } from '../../lib/engine/beitrag';
 import { J, DE, EN } from '../../lib/fmt';
@@ -56,7 +56,8 @@ ${h.table(['Gruppe', 'Bemessung', 'Beitrag im Monat'], [
 ], '2026, Pflege mit einem Kind, soweit nicht anders angegeben', ['l', 'r', 'r'])}
 <p>Studierende zahlen bei jeder Kasse auf denselben gesetzlichen Betrag; was die DAK von anderen unterscheidet, ist bei ihnen nur der Zusatzbeitrag auf ${h.eur(w.bafoeg_bedarf)}, im Jahr wenige Euro. Mit dem Semester, in dem man 30 wird, endet die studentische Versicherung in der Regel (§ 190 Abs. 9 SGB V), danach rechnet die Kasse als freiwillige Versicherung mit Mindestbeitrag (${h.a('krankenkasse-studenten', 'Beitrag im Studium')}).</p>
 <h2>Von der DAK weg oder zur DAK hin</h2>
-<p>In beiden Richtungen stellen Sie nur den Mitgliedsantrag bei der Kasse, zu der Sie wollen. Die Termine hängen am Monat Ihres Antrags, nicht am Tag (${h.a('krankenkasse-wechseln', 'Termin ausrechnen')}). Wer jetzt bei der DAK ist und im Herbst über einen Wechsel nachdenkt, kann auch abwarten, welchen Satz die Kasse für das neue Jahr beschließt: Steigt er, entfällt die Bindung von zwölf Monaten, und der Wechsel ist bis zum Ende des Monats möglich, ab dem der höhere Satz gilt. Bleibt er gleich, vergleicht man ihn mit den neuen Sätzen der übrigen Kassen, die erst ab Januar in der amtlichen Liste stehen. Familienversicherte Kinder und Ehepartner wechseln automatisch mit dem Mitglied.</p>`,
+<p>In beiden Richtungen stellen Sie nur den Mitgliedsantrag bei der Kasse, zu der Sie wollen. Die Termine hängen am Monat Ihres Antrags, nicht am Tag (${h.a('krankenkasse-wechseln', 'Termin ausrechnen')}). Wer jetzt bei der DAK ist und im Herbst über einen Wechsel nachdenkt, kann auch abwarten, welchen Satz die Kasse für das neue Jahr beschließt: Steigt er, entfällt die Bindung von zwölf Monaten, und der Wechsel ist bis zum Ende des Monats möglich, ab dem der höhere Satz gilt. Bleibt er gleich, vergleicht man ihn mit den neuen Sätzen der übrigen Kassen, die erst ab Januar in der amtlichen Liste stehen. Familienversicherte Kinder und Ehepartner wechseln automatisch mit dem Mitglied.</p>
+${chronik(h, 'dak-gesundheit')}`,
   },
   en: {
     slug: 'dak-additional-contribution',
@@ -88,6 +89,7 @@ ${h.table(['Group', 'Base', 'Contribution a month'], [
 ], '2026, care insurance with one child unless stated', ['l', 'r', 'r'])}
 <p>Students pay on the same statutory amount at every fund; what sets DAK apart for them is only the additional rate on ${h.eur(w.bafoeg_bedarf)}, a few euros a year. Student cover usually ends with the semester in which you turn 30 (section 190(9) SGB V), after which the fund charges as voluntary insurance with a minimum contribution (${h.a('krankenkasse-studenten', 'student contributions')}).</p>
 <h2>Leaving DAK or joining it</h2>
-<p>Either way you only send a membership application to the fund you want to join. Dates depend on the month of your application, not the day (${h.a('krankenkasse-wechseln', 'work out the date')}). If you are with DAK and thinking about a switch in the autumn, you can also wait for the rate the fund sets for the new year: if it rises, the twelve-month lock-in falls away and you may switch until the end of the month the higher rate starts. If it stays the same, compare it with the other funds’ new rates, which appear in the official list only from January. Family members covered free of charge move with the member automatically.</p>`,
+<p>Either way you only send a membership application to the fund you want to join. Dates depend on the month of your application, not the day (${h.a('krankenkasse-wechseln', 'work out the date')}). If you are with DAK and thinking about a switch in the autumn, you can also wait for the rate the fund sets for the new year: if it rises, the twelve-month lock-in falls away and you may switch until the end of the month the higher rate starts. If it stays the same, compare it with the other funds’ new rates, which appear in the official list only from January. Family members covered free of charge move with the member automatically.</p>
+${chronik(h, 'dak-gesundheit')}`,
   },
 });

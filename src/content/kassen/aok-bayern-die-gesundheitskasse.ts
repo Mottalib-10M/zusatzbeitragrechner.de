@@ -1,11 +1,13 @@
 import { defineGuide } from '../../lib/guide-types';
 import { profil, kostenZeile, BEISPIEL, kLink, chronik } from '../../lib/kassen-daten';
-import { kasse, KASSEN, rangliste } from '../../lib/engine/kassen';
+import { kasse, KASSEN, rangliste, angekuendigt2027 } from '../../lib/engine/kassen';
 import { J, DE, EN } from '../../lib/fmt';
 
 /** AOK Bayern: nur in Bayern geöffnet; Rang unter allen AOKs und unter den in Bayern wählbaren Kassen aus der Liste. */
 const ID = 'aok-bayern-die-gesundheitskasse';
 const p = profil(ID);
+/** Beschluss für 2027 aus der Pressemitteilung der Kasse (src/data/kassen-2027-angekuendigt.json); nach dem 1.1.2027 leer. */
+const a27 = angekuendigt2027(ID);
 const w = J(2026);
 const aoks = KASSEN.filter((k) => k.kassenart === 'AOK' && k.zb !== null).sort((a, b) => a.zb! - b.zb!);
 const aokPlatz = aoks.filter((k) => k.zb! < p.zb).length + 1;
@@ -56,7 +58,7 @@ ${h.table(['Fall', 'Bemessung', 'Ihr Anteil im Monat'], [
 ], '2026, Pflege mit einem Kind', ['l', 'r', 'r'])}
 <p>In Bayern teilen sich Beschäftigte und Arbeitgeber auch die Pflegeversicherung hälftig; die sächsische Sonderregel gilt nicht. Ein Wechsel von der AOK zu einer günstigeren Kasse spart beim Durchschnittslohn wenig, für Selbstständige mit hohem Gewinn mehr, weil sie den ganzen Zusatzbeitrag tragen. Alle in Bayern wählbaren Kassen stehen in der ${h.a('zusatzbeitrag-liste', 'Liste der Zusatzbeiträge nach Land')}.</p>
 <h2>Wenn sich der Satz ändert</h2>
-<p>Ihren Satz für 2027 beschließt der Verwaltungsrat der AOK Bayern im Herbst oder Winter; in der amtlichen Liste steht er erst ab dem Tag, an dem er gilt. Steigt er, haben Mitglieder ein Sonderkündigungsrecht bis zum Ende des Monats der Erhöhung, auch innerhalb der ersten zwölf Monate. Senkt die Kasse ihn, profitieren Sie ohne eigenes Zutun ab dem Monat der Senkung; ein Antrag ist nicht nötig. Den genauen Wechseltermin rechnet der ${h.a('krankenkasse-wechseln', 'Fristenrechner')}.</p>
+<p>${a27 ? `Für 2027 hat der Verwaltungsrat der AOK Bayern am ${h.date(a27.datum)} ${a27.zb_2027 === p.zb ? 'unverändert ' : ''}${h.pk(a27.zb_2027)} beschlossen` : 'Ihren Satz für das neue Jahr beschließt der Verwaltungsrat der AOK Bayern im Herbst oder Winter'}; in der amtlichen Liste steht ein neuer Satz erst ab dem Tag, an dem er gilt. Steigt er, haben Mitglieder ein Sonderkündigungsrecht bis zum Ende des Monats der Erhöhung, auch innerhalb der ersten zwölf Monate. Senkt die Kasse ihn, profitieren Sie ohne eigenes Zutun ab dem Monat der Senkung; ein Antrag ist nicht nötig. Den genauen Wechseltermin rechnet der ${h.a('krankenkasse-wechseln', 'Fristenrechner')}.</p>
 ${chronik(h, ID)}`,
   },
   en: {
@@ -89,7 +91,7 @@ ${h.table(['Case', 'Base', 'Your share a month'], [
 ], '2026, care insurance with one child', ['l', 'r', 'r'])}
 <p>In Bavaria employees and employers also split care insurance equally; the Saxon exception does not apply. Moving from the AOK to a cheaper fund saves little at an average wage and more for self-employed members with high profits, who pay the whole additional rate. Every fund open in Bavaria is in the ${h.a('zusatzbeitrag-liste', 'list of additional rates by state')}.</p>
 <h2>When the rate changes</h2>
-<p>AOK Bayern’s board sets the 2027 rate in the autumn or winter; the official list shows it only from the day it applies. If it goes up, members have a special right to leave until the end of the month of the increase, even within their first twelve months. If the fund lowers it, you benefit automatically from that month; no application is needed. The ${h.a('krankenkasse-wechseln', 'deadline calculator')} gives the exact switch date.</p>
+<p>${a27 ? `For 2027, AOK Bayern’s board decided on ${h.date(a27.datum)} to set ${a27.zb_2027 === p.zb ? 'an unchanged ' : ''}${h.pk(a27.zb_2027)}` : 'AOK Bayern’s board sets the rate for the new year in the autumn or winter'}; the official list shows a new rate only from the day it applies. If it goes up, members have a special right to leave until the end of the month of the increase, even within their first twelve months. If the fund lowers it, you benefit automatically from that month; no application is needed. The ${h.a('krankenkasse-wechseln', 'deadline calculator')} gives the exact switch date.</p>
 ${chronik(h, ID)}`,
   },
 });

@@ -41,15 +41,15 @@ LAENDER = {
 def lesen(url: str, offline: str | None) -> str:
     if offline:
         return open(offline, encoding="utf-8").read()
-    for versuch in range(3):
+    for versuch in range(5):  # am 2026-12-22 scheiterten 3 Versuche in 106 s an einer Netzstörung
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-DE", "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
-            if versuch == 2:
+            if versuch == 4:
                 raise
-            time.sleep(5 * (versuch + 1))
+            time.sleep(60)
     raise RuntimeError("unreachable")
 
 

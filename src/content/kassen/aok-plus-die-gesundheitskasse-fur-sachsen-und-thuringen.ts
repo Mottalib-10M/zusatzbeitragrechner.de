@@ -1,12 +1,15 @@
 import { defineGuide } from '../../lib/guide-types';
-import { profil, kostenZeile, BEISPIEL, kLink } from '../../lib/kassen-daten';
-import { KASSEN, rangliste } from '../../lib/engine/kassen';
+import { profil, kostenZeile, BEISPIEL, kLink, chronik } from '../../lib/kassen-daten';
+import { KASSEN, rangliste, angekuendigt2027 } from '../../lib/engine/kassen';
 import { angestellt } from '../../lib/engine/beitrag';
 import { J, DE, EN } from '../../lib/fmt';
 
 /** AOK PLUS: eine AOK für zwei Länder; in Sachsen tragen Beschäftigte mehr Pflegebeitrag (§ 58 Abs. 3 SGB XI). */
 const ID = 'aok-plus-die-gesundheitskasse-fur-sachsen-und-thuringen';
 const p = profil(ID);
+/** Beschluss für 2027 aus der Pressemitteilung der AOK PLUS (src/data/kassen-2027-angekuendigt.json); nach dem 1.1.2027 leer. */
+const a27 = angekuendigt2027(ID);
+const mehr27 = a27 && a27.zb_2027 > p.zb ? BEISPIEL.lohn * (a27.zb_2027 - p.zb) / 200 : 0; // Anteil der Beschäftigten: halber Zusatzbeitrag
 const w = J(2026);
 const aoks = KASSEN.filter((k) => k.kassenart === 'AOK' && k.zb !== null);
 const aokPlatz = aoks.filter((k) => k.zb! < p.zb).length + 1;
@@ -57,7 +60,9 @@ ${h.table(['Arbeitsort', 'Pflege, Ihr Anteil', 'Pflege, Arbeitgeber', 'Ihr Beitr
 ], `${h.eur(BEISPIEL.lohn)} brutto, ein Kind, AOK PLUS, 2026`, ['l', 'r', 'r', 'r'])}
 <p>Die Regel stammt aus dem Jahr 1995: Damit die Arbeitgeber durch den neuen Pflegebeitrag nicht belastet würden, strichen die Länder einen Feiertag, meist den Buß- und Bettag. Sachsen behielt ihn, und seitdem zahlen sächsische Beschäftigte den Ausgleich selbst. Im Rechner oben wird das berücksichtigt, sobald Sie Sachsen als Land wählen; Kinderlose ab 23 zahlen zusätzlich ${h.pz(w.pv_kinderlos)}. Mehr zur Pflege steht unter ${h.a('pflegeversicherung-beitrag', 'Beitrag zur Pflegeversicherung')}.</p>
 <h2>AOK PLUS: bleiben oder wechseln?</h2>
-<p>Gemessen am Preis liegt die AOK PLUS in Sachsen ${lageDe(rSN)} der wählbaren Kassen, in Thüringen ${lageDe(rTH)}. Für Beschäftigte mit ${h.eur(BEISPIEL.lohnNiedrig)} brutto beträgt der eigene Monatsbeitrag ${h.eur(p.lohnNiedrig)} ohne die sächsische Pflegeregel, an der Bemessungsgrenze ${h.eur(p.lohnBbg)} (${w.jahr}). Wer wechseln will, findet die günstigsten in Sachsen und Thüringen wählbaren Kassen in der ${h.a('zusatzbeitrag-liste', 'Liste aller Kassen nach Land')}. Der Wechsel wird zum Ende des übernächsten Monats wirksam; erhöht die AOK PLUS ihren Satz, entfällt die zwölfmonatige Bindung. Für Selbstständige mit ${h.eur(BEISPIEL.gewinn)} Gewinn kostet die AOK PLUS ${h.eur(p.selbst)} im Monat, für Studierende ${h.eur(p.student)}.</p>`,
+<p>Gemessen am Preis liegt die AOK PLUS in Sachsen ${lageDe(rSN)} der wählbaren Kassen, in Thüringen ${lageDe(rTH)}. Für Beschäftigte mit ${h.eur(BEISPIEL.lohnNiedrig)} brutto beträgt der eigene Monatsbeitrag ${h.eur(p.lohnNiedrig)} ohne die sächsische Pflegeregel, an der Bemessungsgrenze ${h.eur(p.lohnBbg)} (${w.jahr}). Wer wechseln will, findet die günstigsten in Sachsen und Thüringen wählbaren Kassen in der ${h.a('zusatzbeitrag-liste', 'Liste aller Kassen nach Land')}. Der Wechsel wird zum Ende des übernächsten Monats wirksam; erhöht die AOK PLUS ihren Satz, entfällt die zwölfmonatige Bindung. Für Selbstständige mit ${h.eur(BEISPIEL.gewinn)} Gewinn kostet die AOK PLUS ${h.eur(p.selbst)} im Monat, für Studierende ${h.eur(p.student)}.</p>
+${mehr27 ? `<p>Zum ${h.date('2027-01-01')} steigt der Zusatzbeitrag der AOK PLUS von ${h.pk(p.zb)} auf ${h.pk(a27!.zb_2027)}; das hat der Verwaltungsrat am ${h.date(a27!.datum)} beschlossen (<a href="${a27!.quelle_url}" target="_blank" rel="nofollow noopener noreferrer">Mitteilung der AOK PLUS</a>). Bei ${h.eur(BEISPIEL.lohn)} brutto zahlen Beschäftigte dadurch ${h.eur(mehr27)} im Monat mehr, ${h.eur(mehr27 * 12)} im Jahr; der Arbeitgeber trägt denselben Betrag. Wegen der Erhöhung können Mitglieder bis zum 31. Januar 2027 kündigen, auch innerhalb der zwölf Monate Bindung (${h.a('sonderkuendigungsrecht', 'Sonderkündigungsrecht')}). Die Beträge dieser Seite rechnen bis zum Jahreswechsel mit dem heutigen Satz.</p>` : ''}
+${chronik(h, ID)}`,
   },
   en: {
     slug: 'aok-plus-additional-contribution',
@@ -85,6 +90,8 @@ ${h.table(['Place of work', 'Care, your share', 'Care, employer', 'Your total'],
 ], `${h.eur(BEISPIEL.lohn)} gross, one child, AOK PLUS, 2026`, ['l', 'r', 'r', 'r'])}
 <p>The rule dates from 1995: to spare employers the cost of the new care contribution, the states scrapped a public holiday, mostly the Day of Repentance and Prayer (Buß- und Bettag). Saxony kept it, and Saxon employees have paid the difference themselves ever since. The calculator above applies this as soon as you pick Saxony; childless members aged 23 and over add ${h.pz(w.pv_kinderlos)}. More under ${h.a('pflegeversicherung-beitrag', 'care insurance contributions')}.</p>
 <h2>AOK PLUS contribution: stay or switch?</h2>
-<p>On price, AOK PLUS sits ${lageEn(rSN)} of the funds open in Saxony and ${lageEn(rTH)} in Thuringia. Employees on ${h.eur(BEISPIEL.lohnNiedrig)} gross pay ${h.eur(p.lohnNiedrig)} a month without the Saxon care rule, ${h.eur(p.lohnBbg)} (${w.jahr}) at the ceiling. If you want to move, the cheapest funds open to you in Saxony and Thuringia are in the ${h.a('zusatzbeitrag-liste', 'list of every fund by state')}. A switch takes effect at the end of the month after next; if AOK PLUS raises its rate, the twelve-month lock-in falls away. A self-employed member with ${h.eur(BEISPIEL.gewinn)} profit pays ${h.eur(p.selbst)} a month at AOK PLUS, a student ${h.eur(p.student)}.</p>`,
+<p>On price, AOK PLUS sits ${lageEn(rSN)} of the funds open in Saxony and ${lageEn(rTH)} in Thuringia. Employees on ${h.eur(BEISPIEL.lohnNiedrig)} gross pay ${h.eur(p.lohnNiedrig)} a month without the Saxon care rule, ${h.eur(p.lohnBbg)} (${w.jahr}) at the ceiling. If you want to move, the cheapest funds open to you in Saxony and Thuringia are in the ${h.a('zusatzbeitrag-liste', 'list of every fund by state')}. A switch takes effect at the end of the month after next; if AOK PLUS raises its rate, the twelve-month lock-in falls away. A self-employed member with ${h.eur(BEISPIEL.gewinn)} profit pays ${h.eur(p.selbst)} a month at AOK PLUS, a student ${h.eur(p.student)}.</p>
+${mehr27 ? `<p>On ${h.date('2027-01-01')} the AOK PLUS additional rate rises from ${h.pk(p.zb)} to ${h.pk(a27!.zb_2027)}; the board decided this on ${h.date(a27!.datum)} (<a href="${a27!.quelle_url}" target="_blank" rel="nofollow noopener noreferrer">AOK PLUS announcement</a>). On ${h.eur(BEISPIEL.lohn)} gross, employees pay ${h.eur(mehr27)} a month more, ${h.eur(mehr27 * 12)} a year; the employer pays the same amount. Because of the increase, members may give notice until 31 January 2027, even within the twelve-month lock-in (${h.a('sonderkuendigungsrecht', 'special right to leave')}). Figures on this page use today’s rate until the turn of the year.</p>` : ''}
+${chronik(h, ID)}`,
   },
 });
