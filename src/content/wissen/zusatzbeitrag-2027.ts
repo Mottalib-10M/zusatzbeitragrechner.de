@@ -1,6 +1,6 @@
 import { defineGuide } from '../../lib/guide-types';
 import { angestellt } from '../../lib/engine/beitrag';
-import { offen, statistik, KASSEN, kasse, ANGEKUENDIGT_2027 } from '../../lib/engine/kassen';
+import { offen, statistik, KASSEN, kasse, ANGEKUENDIGT_OFFEN } from '../../lib/engine/kassen';
 import { wechsel } from '../../lib/engine/wechsel';
 import { P, J, DE, EN } from '../../lib/fmt';
 
@@ -28,7 +28,7 @@ const [hy, hm] = [heute.getUTCFullYear(), heute.getUTCMonth() + 1];
 const ab = wechsel({ y: hy, m: hm }, { y: hy - 2, m: hm }, null).beginn;
 const abIso = `${ab.y}-${String(ab.m).padStart(2, '0')}-01`;
 /** Von den Kassen angekündigte Sätze 2027 (src/data/kassen-2027-angekuendigt.json). */
-const ANG = ANGEKUENDIGT_2027.map((a) => ({ ...a, k: kasse(a.id) }));
+const ANG = ANGEKUENDIGT_OFFEN.map((a) => ({ ...a, k: kasse(a.id) }));
 const beschlossen = ANG.some((a) => a.status === 'beschlossen');
 const festEn = (() => { const [y, m, d] = FEST.split('-').map(Number); return `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}`; })();
 

@@ -86,3 +86,7 @@ export function statistik(ks: Kasse[]) {
 export interface Angekuendigt { id: string; zb_2027: number; status: 'beschlossen' | 'vorgeschlagen'; datum: string; quelle_url: string }
 export const ANGEKUENDIGT_2027 = angekuendigt.kassen as Angekuendigt[];
 export const angekuendigt2027 = (id: string): Angekuendigt | undefined => ANGEKUENDIGT_2027.find((a) => a.id === id);
+/** Ist die amtliche Liste im Jahr 2027 gelesen, stehen die neuen Sätze in ihr: „angekündigt, noch nicht in der Liste“ gilt dann nicht mehr. */
+export const listeGelesenIn2027 = (abgerufenAm: string): boolean => abgerufenAm >= '2027-01-01';
+/** Ankündigungen, die noch nicht von der amtlichen Liste überholt sind (leer ab dem ersten Abruf 2027, ohne Handgriff). */
+export const ANGEKUENDIGT_OFFEN: Angekuendigt[] = listeGelesenIn2027(ABRUF.abgerufen_am) ? [] : ANGEKUENDIGT_2027;

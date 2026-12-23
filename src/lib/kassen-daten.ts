@@ -2,7 +2,7 @@
  * Kennzahlen für Kassen- und Länderseiten, alle aus der Kassenliste und dem Motor. Inhaltsdateien lesen nur
  * hier und schreiben keine Zahl von Hand (RECETTE §17.4): ändert sich ein Satz, ändern sich Texte und Tabellen.
  */
-import { kasse, offen, rangliste, waehlbar, statistik, LAENDER, LAND_NAME, STAND, HISTORIE, angekuendigt2027, type Land, type Kasse } from './engine/kassen';
+import { kasse, offen, rangliste, waehlbar, statistik, LAENDER, LAND_NAME, STAND, HISTORIE, ANGEKUENDIGT_OFFEN, type Land, type Kasse } from './engine/kassen';
 import { angestellt, rentner, selbststaendig, student } from './engine/beitrag';
 import { J } from './engine/params';
 import type { Helpers } from './guide-types';
@@ -94,7 +94,7 @@ export function chronik(h: Helpers, id: string): string {
   const alle = HISTORIE.ereignisse as Array<{ datum: string; art: string; id?: string; alt?: number; neu?: number }>;
   const start = alle.find((e) => e.art === 'start')?.datum ?? STAND;
   const satz = alle.filter((e) => e.art === 'satz' && e.id === id).sort((a, b) => a.datum.localeCompare(b.datum));
-  const a27 = angekuendigt2027(id);
+  const a27 = ANGEKUENDIGT_OFFEN.find((a) => a.id === id);
   const gkv = h.src('gkvListe', de ? 'Liste des GKV-Spitzenverbands' : 'GKV-Spitzenverband list');
   const rows: string[][] = [
     [h.date(start), de ? 'Beginn unserer Aufzeichnung' : 'Our recording begins', h.pk(satz.length ? satz[0].alt! : k.zb!), gkv],

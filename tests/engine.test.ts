@@ -248,3 +248,12 @@ describe('Beitragsbemessungsgrenze auf den Cent, Kranken- und Pflegeversicherung
     near(r(6375.01, 2027).selbst, 686.29);
   });
 });
+
+import { listeGelesenIn2027, ANGEKUENDIGT_OFFEN, ANGEKUENDIGT_2027, ABRUF } from '../src/lib/engine/kassen';
+describe('Angekündigte Sätze 2027', () => {
+  it('gelten als überholt, sobald die amtliche Liste im Jahr 2027 gelesen ist', () => {
+    expect(listeGelesenIn2027('2026-12-31')).toBe(false);
+    expect(listeGelesenIn2027('2027-01-01')).toBe(true);
+    expect(ANGEKUENDIGT_OFFEN).toEqual(listeGelesenIn2027(ABRUF.abgerufen_am) ? [] : ANGEKUENDIGT_2027);
+  });
+});
